@@ -10,35 +10,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a8f649b18aab3e44aa8e633b768b9696, type: 3}
-  m_Name: Medicinal herbs
+  m_Name: MithrilSand
   m_EditorClassIdentifier: 
-  name: "\u85AC\u8349"
-  id: 101
-  ItemDescription: "\u4F53\u529B\u306E\u56DE\u5FA9\u52B9\u679C\u306E\u3042\u308B\u85AC\u8349"
-  EfficacyItemDescription: "HP:20\u56DE\u5FA9"
+  name: "森ゴブリンの鍛鉄片"
+  id: 110
+  ItemDescription: "森ゴブリンが鍛えた鉄の欠片。少量ながら丈夫。"
+  EfficacyItemDescription: "鍛冶素材効果：最大HP+0、最大MP+0、攻撃+8、魔力+0、防御+4、魔法防御+0、速度+1、会心+0"
+  rarity: 1
   attribute: 0
-  itemRange: 0
-  kinds: 7
+  kinds: 0
   buff_DeBuff_kind: 0
-  abnormalstatus: 0
   Equipment:
     MaxHpup: 0
     MaxMpup: 0
-    Attackup: 0
+    Attackup: 8
     Magicup: 0
-    Defenceup: 0
+    Defenseup: 4
     MagicDefenseup: 0
-    Speedup: 0
+    Speedup: 1
     Criticalup: 0
-  efficacy1: 20
+  efficacy1: 0
   efficacy2: 0
   criticalRate: 0
   duration: 0
-  number: 10
-  price: 5
-  Icon: {fileID: 2077527046347190955, guid: 1a7aa00770467da46aa9a13897231177, type: 3}
-  DataIcon: {fileID: 0}
-  B_Icon: {fileID: 0}
+  number: 5
+  price: 20
+  DataIcon: {fileID: -7841355184212414760, guid: 3a125b99b4cee2740aaaef2cbba91401, type: 3}
   Effect: {fileID: 0}
-  SoundEffects: {fileID: 8300000, guid: 911d403e361d2bd418031bd4ec6c69a9, type: 3}
+  SoundEffects: {fileID: 8300000, guid: bfc94e67c5cde6c46a70dc362de4bb24, type: 3}
   Event: {fileID: 0}

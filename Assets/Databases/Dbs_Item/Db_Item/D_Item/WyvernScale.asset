@@ -10,35 +10,32 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a8f649b18aab3e44aa8e633b768b9696, type: 3}
-  m_Name: Red necklace
-  m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_It_StatusData
-  name: "\u8D64\u3044\u30CD\u30C3\u30AF\u30EC\u30B9"
-  id: 701
-  ItemDescription: "\u4F53\u529B\u3092\u4E0A\u3052\u3066\u304F\u308C\u308B\u9B54\u6CD5\u306E\u30CD\u30C3\u30AF\u30EC\u30B9"
-  EfficacyItemDescription: HP:10
+  m_Name: WyvernScale
+  m_EditorClassIdentifier: 
+  name: "大森バットの厚翼膜"
+  id: 113
+  ItemDescription: "大きな森バットの厚く丈夫な翼膜。"
+  EfficacyItemDescription: "鍛冶素材効果：最大HP+5、最大MP+0、攻撃+5、魔力+0、防御+6、魔法防御+0、速度+1、会心+2"
+  rarity: 1
   attribute: 0
-  itemRange: 0
-  kinds: 2
+  kinds: 0
   buff_DeBuff_kind: 0
-  abnormalstatus: 0
   Equipment:
-    MaxHpup: 10
+    MaxHpup: 5
     MaxMpup: 0
-    Attackup: 0
+    Attackup: 5
     Magicup: 0
-    Defenceup: 0
+    Defenseup: 6
     MagicDefenseup: 0
-    Speedup: 0
-    Criticalup: 0
+    Speedup: 1
+    Criticalup: 2
   efficacy1: 0
   efficacy2: 0
   criticalRate: 0
   duration: 0
-  number: 0
-  price: 0
-  Icon: {fileID: 2077527046347190955, guid: 24d1343d343299b4aa1bf35e433e5503, type: 3}
-  DataIcon: {fileID: 0}
-  B_Icon: {fileID: 0}
+  number: 5
+  price: 24
+  DataIcon: {fileID: -2788467550464234624, guid: bffe80bac79316a4ca8227dc0c97664c, type: 3}
   Effect: {fileID: 0}
   SoundEffects: {fileID: 8300000, guid: bfc94e67c5cde6c46a70dc362de4bb24, type: 3}
   Event: {fileID: 0}

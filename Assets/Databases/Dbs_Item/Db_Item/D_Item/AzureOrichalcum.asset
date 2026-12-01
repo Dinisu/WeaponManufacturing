@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f649b18aab3e44aa8e633b768b9696, type: 3}
+  m_Name: AzureOrichalcum
+  m_EditorClassIdentifier: 
+  name: "千年樹の心材"
+  id: 119
+  ItemDescription: "千年を越える古木の中心部から採れる、強靭な木材。"
+  EfficacyItemDescription: "鍛冶素材効果：最大HP+8、最大MP+0、攻撃+14、魔力+0、防御+10、魔法防御+4、速度+3、会心+2"
+  rarity: 3
+  attribute: 0
+  kinds: 0
+  buff_DeBuff_kind: 0
+  Equipment:
+    MaxHpup: 8
+    MaxMpup: 0
+    Attackup: 14
+    Magicup: 0
+    Defenseup: 10
+    MagicDefenseup: 4
+    Speedup: 3
+    Criticalup: 2
+  efficacy1: 0
+  efficacy2: 0
+  criticalRate: 0
+  duration: 0
+  number: 5
+  price: 120
+  DataIcon: {fileID: -7841355184212414760, guid: 3a125b99b4cee2740aaaef2cbba91401, type: 3}
+  Effect: {fileID: 0}
+  SoundEffects: {fileID: 8300000, guid: bfc94e67c5cde6c46a70dc362de4bb24, type: 3}
+  Event: {fileID: 0}

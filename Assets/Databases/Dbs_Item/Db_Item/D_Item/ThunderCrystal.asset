@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f649b18aab3e44aa8e633b768b9696, type: 3}
+  m_Name: ThunderCrystal
+  m_EditorClassIdentifier: 
+  name: "翠晶石"
+  id: 114
+  ItemDescription: "森の地中で育つ、魔力を帯びた緑色の結晶。"
+  EfficacyItemDescription: "鍛冶素材効果：最大HP+0、最大MP+4、攻撃+1、魔力+4、防御+0、魔法防御+2、速度+4、会心+2"
+  rarity: 1
+  attribute: 0
+  kinds: 0
+  buff_DeBuff_kind: 0
+  Equipment:
+    MaxHpup: 0
+    MaxMpup: 4
+    Attackup: 1
+    Magicup: 4
+    Defenseup: 0
+    MagicDefenseup: 2
+    Speedup: 4
+    Criticalup: 2
+  efficacy1: 0
+  efficacy2: 0
+  criticalRate: 0
+  duration: 0
+  number: 5
+  price: 25
+  DataIcon: {fileID: -2788467550464234624, guid: bffe80bac79316a4ca8227dc0c97664c, type: 3}
+  Effect: {fileID: 0}
+  SoundEffects: {fileID: 8300000, guid: bfc94e67c5cde6c46a70dc362de4bb24, type: 3}
+  Event: {fileID: 0}

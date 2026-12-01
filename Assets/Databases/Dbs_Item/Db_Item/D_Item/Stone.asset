@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: "\u77F3"
   id: 102
-  ItemDescription: 
-  EfficacyItemDescription: 
+  ItemDescription: "森の地面やゴブリンの巣穴で見つかる、一般的な石材。"
+  EfficacyItemDescription: "鍛冶素材効果：最大HP+0、最大MP+0、攻撃+5、魔力+0、防御+2、魔法防御+0、速度+1、会心+0"
   rarity: 0
   attribute: 0
   kinds: 0

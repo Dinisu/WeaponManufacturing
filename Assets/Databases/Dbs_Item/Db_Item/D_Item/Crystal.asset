@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_It_StatusData
   name: "\u30AF\u30EA\u30B9\u30BF\u30EB"
   id: 0
-  ItemDescription: 
-  EfficacyItemDescription: 
+  ItemDescription: "粗い魔力を帯びた小さな結晶。エンチャント素材として使われる。"
+  EfficacyItemDescription: "効果：Commonの素材。バフ種類がNoneのため、エンチャント時のバフ種類がランダムに選ばれる。"
   rarity: 0
   attribute: 0
   kinds: 7
