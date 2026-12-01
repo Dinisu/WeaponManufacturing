@@ -20,6 +20,8 @@ public class MagicButton : MonoBehaviour
     private BattleManager battleManager;
     private Coroutine recastCoroutine;
     private bool isCoolingDown;
+    private float recastDuration; // 現在のリキャスト時間
+    private float elapsedRecastTime; // 画面切り替え後も保持する経過時間
 
     /// <summary>ボタンとゲージの参照を初期化する。</summary>
     private void Awake()
@@ -41,6 +43,32 @@ public class MagicButton : MonoBehaviour
         ResetGauge();
     }
 
+    /// <summary>戦闘画面が再表示されたら、残り時間からゲージ更新を再開する。</summary>
+    private void OnEnable()
+    {
+        if (!isCoolingDown)
+            return;
+
+        if (recastDuration <= elapsedRecastTime)
+        {
+            ResetGauge();
+        }
+        else if (recastCoroutine == null)
+        {
+            recastCoroutine = StartCoroutine(UpdateRecastGauge());
+        }
+    }
+
+    /// <summary>画面非表示時はコルーチンを止め、経過時間を保持する。</summary>
+    private void OnDisable()
+    {
+        if (recastCoroutine != null)
+        {
+            StopCoroutine(recastCoroutine);
+            recastCoroutine = null;
+        }
+    }
+
     /// <summary>ButtonのOnClickから呼び出し、強力な魔法を発動する。</summary>
     public void UseMagic()
     {
@@ -51,8 +79,9 @@ public class MagicButton : MonoBehaviour
         if (!battleManager.TryCastMagic(activationSpell))
             return;
 
-        int duration = activationSpell.Duration;
-        if (duration <= 0)
+        recastDuration = activationSpell.Duration;
+        elapsedRecastTime = 0f;
+        if (recastDuration <= 0f)
         {
             ResetGauge();
             return;
@@ -67,18 +96,17 @@ public class MagicButton : MonoBehaviour
         if (recastTimeGauge != null)
             recastTimeGauge.fillAmount = 1f;
 
-        recastCoroutine = StartCoroutine(UpdateRecastGauge(duration));
+        recastCoroutine = StartCoroutine(UpdateRecastGauge());
     }
 
     /// <summary>Duration秒をかけてゲージを減らし、完了時にボタンを再使用可能にする。</summary>
-    private IEnumerator UpdateRecastGauge(float duration)
+    private IEnumerator UpdateRecastGauge()
     {
-        float elapsedTime = 0f;
-        while (elapsedTime < duration)
+        while (elapsedRecastTime < recastDuration)
         {
-            elapsedTime += Time.deltaTime;
+            elapsedRecastTime += Time.deltaTime;
             if (recastTimeGauge != null)
-                recastTimeGauge.fillAmount = Mathf.Clamp01(1f - elapsedTime / duration);
+                recastTimeGauge.fillAmount = Mathf.Clamp01(1f - elapsedRecastTime / recastDuration);
 
             yield return null;
         }
@@ -101,5 +129,7 @@ public class MagicButton : MonoBehaviour
             magicButton.interactable = true;
 
         isCoolingDown = false;
+        recastDuration = 0f;
+        elapsedRecastTime = 0f;
     }
 }

@@ -89,6 +89,7 @@ public class BattleManager : MonoBehaviour
         db_PlayerItem = dss_It_StatusDataStores?.FindDatabaseWithName("Possessed_Item");
         db_EquippedWeapon = dss_Eq_StatusDataStores?.FindDatabaseWithName("Equipped weapon");
         db_EnemyList = dss_Ch_StatusDataStores?.FindDatabaseWithName("Enemy List");
+        RemoveNullEquippedWeapons();
 
         Debug.Log($"weaponPrefab={(weaponPrefab == null ? "null" : "ok")}, db_EquippedWeapon={(db_EquippedWeapon == null ? "null" : "ok")}, items={db_EquippedWeapon?.ItemList?.Count}");
 
@@ -234,10 +235,27 @@ public class BattleManager : MonoBehaviour
     /// <summary>プレイヤーと装備中装備を合算した魔力を取得する。</summary>
     public int GetTotalMagicPower()
     {
-        if (runtimePlayer != null)
-            return runtimePlayer.Magic;
+        int totalMagic = statusData != null ? statusData.Magic : 0;
+        if (db_EquippedWeapon?.ItemList == null)
+            return totalMagic;
 
-        return statusData != null ? statusData.Magic : 0;
+        // 装備変更後も最新の武器魔力を魔法攻撃へ反映する
+        foreach (var equipment in db_EquippedWeapon.ItemList)
+        {
+            if (equipment != null)
+                totalMagic += equipment.Magic;
+        }
+
+        return totalMagic;
+    }
+
+    /// <summary>装備データベースに残った空参照を取り除き、空き枠を正しく数える。</summary>
+    private void RemoveNullEquippedWeapons()
+    {
+        if (db_EquippedWeapon?.ItemList != null)
+        {
+            db_EquippedWeapon.ItemList.RemoveAll(equipment => equipment == null);
+        }
     }
 
     /// <summary>
@@ -611,6 +629,7 @@ public class BattleManager : MonoBehaviour
 
         ClearSpawnedEnemies();
         ClearSpawnedWeapons();
+        RemoveNullEquippedWeapons();
 
         progressDistance = 0f;
         spawnTimer = 0f;

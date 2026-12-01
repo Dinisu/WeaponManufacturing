@@ -173,7 +173,7 @@ public class BlacksmithGameManager : MonoBehaviour
     /// </summary>
     private string GetWeaponPrefix(int score)
     {
-        if (score >= 65)
+        if (score >= 60)
             return "“`à‚Ì";
 
         if (score >= 50)

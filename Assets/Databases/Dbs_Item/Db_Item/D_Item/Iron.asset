@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: "\u9244"
   id: 103
-  ItemDescription: "森のバットから得られることがある、鍛冶の基礎となる金属素材。"
-  EfficacyItemDescription: "鍛冶素材効果：最大HP+0、最大MP+0、攻撃+10、魔力+0、防御+4、魔法防御+0、速度+1、会心+0"
+  ItemDescription: "\u935B\u51B6\u306E\u57FA\u790E\u3068\u306A\u308B\u91D1\u5C5E\u7D20\u6750\u3002"
+  EfficacyItemDescription: "\u935B\u51B6\u7D20\u6750\u52B9\u679C\uFF1A\u6700\u5927HP+0\u3001\u6700\u5927MP+0\u3001\u653B\u6483+10\u3001\u9B54\u529B+0\u3001\u9632\u5FA1+4\u3001\u9B54\u6CD5\u9632\u5FA1+0\u3001\u901F\u5EA6+1\u3001\u4F1A\u5FC3+0"
   rarity: 1
   attribute: 0
   kinds: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
   efficacy2: 0
   criticalRate: 0
   duration: 0
-  number: 11
+  number: 17
   price: 10
   DataIcon: {fileID: -7841355184212414760, guid: 3a125b99b4cee2740aaaef2cbba91401, type: 3}
   Effect: {fileID: 0}

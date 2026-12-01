@@ -27,6 +27,7 @@ public class WarehouseManager : MonoBehaviour
         // DB ストアを検索して、各データベースを取得
         dss_Eq_StatusDataStores = FindAnyObjectByType<Dss_Eq_StatusDataStores>();
         db_EquippedWeapon = dss_Eq_StatusDataStores?.FindDatabaseWithName("Equipped weapon");
+        RemoveNullEquippedWeapons();
 
         // 装備スロットは4つ分
         equippedWeaponUIs = new GameObject[4];
@@ -57,6 +58,9 @@ public class WarehouseManager : MonoBehaviour
             Debug.LogWarning("WarehouseManager: Equipped weapon database not found.");
             return;
         }
+
+        // ゲーム再開後に残った空参照を除去して、装備上限を正しく判定する
+        RemoveNullEquippedWeapons();
 
         // すでに装備済みなら追加しない
         if (db_EquippedWeapon.ItemList.Contains(itemData))
@@ -131,6 +135,15 @@ public class WarehouseManager : MonoBehaviour
                 return i;
         }
         return -1;
+    }
+
+    /// <summary>装備リストに残った空参照を除去し、実際の装備数と枠数を一致させる。</summary>
+    private void RemoveNullEquippedWeapons()
+    {
+        if (db_EquippedWeapon?.ItemList != null)
+        {
+            db_EquippedWeapon.ItemList.RemoveAll(equipment => equipment == null);
+        }
     }
 
     /// <summary>
