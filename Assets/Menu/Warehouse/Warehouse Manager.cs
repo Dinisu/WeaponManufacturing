@@ -10,12 +10,6 @@ public class WarehouseManager : MonoBehaviour
     [SerializeField] private Transform EquippedWeapon3;
     [SerializeField] private Transform EquippedWeapon4;
 
-    // 各スロットの装備情報表示用テキスト
-    [SerializeField] private TextMeshProUGUI Equipped1Text;
-    [SerializeField] private TextMeshProUGUI Equipped2Text;
-    [SerializeField] private TextMeshProUGUI Equipped3Text;
-    [SerializeField] private TextMeshProUGUI Equipped4Text;
-
     private Dss_Eq_StatusDataStores dss_Eq_StatusDataStores;
     private Db_Eq_StatusDataBase db_EquippedWeapon;
 
@@ -119,8 +113,6 @@ public class WarehouseManager : MonoBehaviour
             equippedItemUI.Initialize(itemData, null, this, null, () => CancelEquipped(itemData, slotIndex));
             equippedItemUI.HideNumber();
         }
-
-        SetEquippedText(slotIndex, itemData);
         return slotIndex;
     }
 
@@ -162,43 +154,6 @@ public class WarehouseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// スロット番号から対応するテキスト表示を取得
-    /// </summary>
-    private TextMeshProUGUI GetSlotText(int slotIndex)
-    {
-        switch (slotIndex)
-        {
-            case 0: return Equipped1Text;
-            case 1: return Equipped2Text;
-            case 2: return Equipped3Text;
-            case 3: return Equipped4Text;
-            default: return null;
-        }
-    }
-
-    /// <summary>
-    /// 装備スロットの表示テキストを更新
-    /// </summary>
-    private void SetEquippedText(int slotIndex, D_Eq_StatusData itemData)
-    {
-        TextMeshProUGUI slotText = GetSlotText(slotIndex);
-        if (slotText == null)
-            return;
-
-        slotText.text = $"{itemData.Name}\nATK: {itemData.Attack}  DEF: {itemData.Defense}  SPD: {itemData.Speed}";
-    }
-
-    /// <summary>
-    /// 装備スロットの表示テキストをクリア
-    /// </summary>
-    private void ClearEquippedText(int slotIndex)
-    {
-        TextMeshProUGUI slotText = GetSlotText(slotIndex);
-        if (slotText != null)
-            slotText.text = string.Empty;
-    }
-
-    /// <summary>
     /// 装備スロットの UI を全てクリアする
     /// </summary>
     public void ClearEquippedSlots()
@@ -210,7 +165,6 @@ public class WarehouseManager : MonoBehaviour
                 Destroy(equippedWeaponUIs[i]);
                 equippedWeaponUIs[i] = null;
             }
-            ClearEquippedText(i);
         }
     }
 
@@ -232,8 +186,6 @@ public class WarehouseManager : MonoBehaviour
                 equippedWeaponUIs[slotIndex] = null;
             }
         }
-
-        ClearEquippedText(slotIndex);
         Debug.Log($"Unequipped {itemData.Name} from slot {slotIndex + 1}.");
     }
 }

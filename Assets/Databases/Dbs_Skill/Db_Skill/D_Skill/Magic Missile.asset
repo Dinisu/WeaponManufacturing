@@ -21,7 +21,7 @@ MonoBehaviour:
   skillRange: 1
   kind: 0
   buff_DeBuff_kind: 0
-  efficacy1: 1
+  efficacy1: 0.3
   efficacy2: 0
   speed: 100
   criticalRate: 0

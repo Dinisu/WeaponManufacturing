@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: "\u77F3"
   id: 102
-  ItemDescription: "\u5730\u9762\u3084\u30B4\u30D6\u30EA\u30F3\u306E\u5DE3\u7A74\u3067\u898B\u3064\u304B\u308B\u3001\u4E00\u822C\u7684\u306A\u77F3\u6750\u3002"
+  ItemDescription: "\u5730\u9762\u3084\u6D1E\u7A9F\u3067\u898B\u3064\u304B\u308B\u3001\u4E00\u822C\u7684\u306A\u77F3\u6750\u3002"
   EfficacyItemDescription: "\u935B\u51B6\u7D20\u6750\u52B9\u679C\uFF1A\u6700\u5927HP+0\u3001\u6700\u5927MP+0\u3001\u653B\u6483+5\u3001\u9B54\u529B+0\u3001\u9632\u5FA1+2\u3001\u9B54\u6CD5\u9632\u5FA1+0\u3001\u901F\u5EA6+1\u3001\u4F1A\u5FC3+0"
   rarity: 0
   attribute: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
   efficacy2: 0
   criticalRate: 0
   duration: 0
-  number: 16
+  number: 14
   price: 5
   DataIcon: {fileID: -2788467550464234624, guid: bffe80bac79316a4ca8227dc0c97664c, type: 3}
   Effect: {fileID: 0}
