@@ -19,6 +19,11 @@ public class BattleUI : MonoBehaviour
     [SerializeField] private float idleDuration = 1.5f; // 待機時の往復時間
     [SerializeField] private Vector3 idleRotation = new Vector3(0, 0, -45f); // 待機時の角度
 
+    [Header("攻撃速度調整")]
+    [SerializeField] private float slowAttackInterval = 1.2f; // Speed 1～3 の攻撃後待ち時間
+    [SerializeField] private float normalAttackInterval = 0.6f; // Speed 4～7 の攻撃後待ち時間
+    [SerializeField] private float fastAttackInterval = 0.2f; // Speed 8以上の攻撃後待ち時間
+
     private RectTransform rectTransform;
     private Vector3 startWorldPosition;
     private Vector2 startAnchoredPosition;
@@ -54,6 +59,12 @@ public class BattleUI : MonoBehaviour
         ResetAttackTimer();
         StartIdleMotion();
         transform.localRotation = Quaternion.Euler(idleRotation);
+    }
+
+    /// <summary>BattleManagerから装備データが設定された後、初回攻撃の待ち時間を決める。</summary>
+    private void Start()
+    {
+        ResetAttackTimer();
     }
 
     private void OnDisable()
@@ -99,8 +110,6 @@ public class BattleUI : MonoBehaviour
                 attackTimer -= Time.deltaTime;
                 if (attackTimer <= 0f)
                 {
-                    //後にもう少し遅くする
-                    attackTimer = WeaponUsed.Speed > 0 ? 1f / WeaponUsed.Speed : 1f;
                     StartAttack(currentTarget);
                 }
             }
@@ -319,6 +328,17 @@ public class BattleUI : MonoBehaviour
     /// </summary>
     private void ResetAttackTimer()
     {
-        attackTimer = WeaponUsed != null && WeaponUsed.Speed > 0 ? 1f / WeaponUsed.Speed : 1f;
+        if (WeaponUsed == null || WeaponUsed.Speed <= 3)
+        {
+            attackTimer = slowAttackInterval;
+        }
+        else if (WeaponUsed.Speed <= 7)
+        {
+            attackTimer = normalAttackInterval;
+        }
+        else
+        {
+            attackTimer = fastAttackInterval;
+        }
     }
 }

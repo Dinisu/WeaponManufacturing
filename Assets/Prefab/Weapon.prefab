@@ -142,3 +142,6 @@ MonoBehaviour:
   idleAmplitude: 500
   idleDuration: 1.5
   idleRotation: {x: 0, y: 0, z: -45}
+  slowAttackInterval: 1.2
+  normalAttackInterval: 0.6
+  fastAttackInterval: 0.2
