@@ -117,6 +117,12 @@ public class EnemyBehavior : MonoBehaviour
             }
         }
 
+        // 中ボス・ボスの撃破をBattleManagerへ通知する
+        if (battleManager != null)
+        {
+            battleManager.OnEnemyDefeated(this);
+        }
+
         Destroy(gameObject);
     }
 

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8f649b18aab3e44aa8e633b768b9696, type: 3}
   m_Name: WindWolfFang
   m_EditorClassIdentifier: 
-  name: "森バットの薄翼膜"
+  name: "森狼の牙"
   id: 107
-  ItemDescription: "森バットから採れる薄い翼膜。軽い武器の補強に使う。"
+  ItemDescription: "森狼の鋭い牙。武器の刃や穂先を鍛えるための、森でよく見つかる素材。"
   EfficacyItemDescription: "鍛冶素材効果：最大HP+0、最大MP+0、攻撃+3、魔力+0、防御+0、魔法防御+0、速度+3、会心+2"
   rarity: 0
   attribute: 0

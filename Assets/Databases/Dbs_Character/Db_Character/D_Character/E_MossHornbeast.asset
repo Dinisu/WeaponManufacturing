@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59fab18b873315d46bfc7e88f72202e1, type: 3}
+  m_Name: E_MossHornbeast
+  m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_Ch_StatusData
+  name: "苔角獣"
+  id: 104
+  ItemDescription: "苔むした角と硬い甲殻を持つ森の獣。動きは遅いが打たれ強い。"
+  level: 0
+  LevelStatus:
+    MaxHpup: 4
+    MaxMpup: 0
+    Attackup: 1
+    Magicup: 0
+    Defenceup: 1
+    MagicDefenseup: 0
+    Speedup: 0
+  attribute: 0
+  maxhp: 38
+  hp: 38
+  maxmp: 5
+  mp: 5
+  attack: 8
+  magic: 0
+  defense: 7
+  magicDefense: 3
+  speed: 75
+  criticalRate: 0
+  money: 0
+  Accessories1: {fileID: 0}
+  Accessories2: {fileID: 0}
+  SkillList: {fileID: 0}
+  ActiveBuffs: []
+  ActiveBuffs_It: []
+  Character: {fileID: 2793713012914850043, guid: 48035cdb98d7c6947a81ea3bbb9644fd, type: 3}
+  DataIcon: {fileID: 21300000, guid: bf1ec6d0f702cf64aa0dcef1dde074e1, type: 3}
+  DroppedItems:
+  - DroppedItem: {fileID: 11400000, guid: 3f0ea7a9c57546938f4e9ba51d51efbd, type: 2}
+    Droprate: 55
+  - DroppedItem: {fileID: 11400000, guid: e915093e40294aaf9fd7ffe63a1a9448, type: 2}
+    Droprate: 20
+  - DroppedItem: {fileID: 11400000, guid: 3705a86485f34de8b5994f17623251d2, type: 2}
+    Droprate: 5
+  Event: {fileID: 0}

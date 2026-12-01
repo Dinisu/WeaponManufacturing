@@ -8909,6 +8909,11 @@ MonoBehaviour:
   enemySpawnX: 1013
   enemySpawnY: -400
   enemyCanvasRoot: {fileID: 1184496320}
+  latePhaseEnemyList:
+  - {fileID: 11400000, guid: 3df1962dd9c248c597d1eb0d21d80301, type: 2}
+  - {fileID: 11400000, guid: 61024e16ef774341a5a502ba0d093d45, type: 2}
+  midBossData: {fileID: 11400000, guid: ac6487edbcb44460a81ec0a3a88cf108, type: 2}
+  bossData: {fileID: 11400000, guid: 8c74a6f5ab4b46d18ea644337ee20a2f, type: 2}
   DropTextList: {fileID: 249799320}
   DropText: {fileID: 4026643098691798534, guid: 49e7b25363b48dc4189208c7b8c0c84b, type: 3}
   progressText: {fileID: 804289832}

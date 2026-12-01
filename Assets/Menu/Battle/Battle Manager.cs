@@ -43,6 +43,10 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private float enemySpawnX = 12f; // 敵出現X座標（Canvas ルートのローカル座標）
     [SerializeField] private float enemySpawnY = 0f; // 敵出現Y座標（Canvas ルートのローカル座標）
     [SerializeField] private RectTransform enemyCanvasRoot; // 敵を配置する Canvas 内の親
+    [SerializeField] private List<D_Ch_StatusData> latePhaseEnemyList = new List<D_Ch_StatusData>(); // 進捗50～100の通常敵リスト
+                                                          //↓ステージを追加する際はリストにする
+    [SerializeField] private D_Ch_StatusData midBossData; // 進捗50ごとに出現する中ボスデータ
+    [SerializeField] private D_Ch_StatusData bossData; // 進捗100ごとに出現するボスデータ
 
     [Header("敵出現")]
     [SerializeField] private GameObject DropTextList;
@@ -63,6 +67,10 @@ public class BattleManager : MonoBehaviour
 
     private float spawnTimer;
     private float progressDistance;
+    private int nextMilestoneProgress = 50; // 次にボス戦を開始する進捗
+    private int pendingMilestoneProgress; // 通常敵がいなくなるのを待っている進捗節目
+    private int activeMilestoneProgress; // 現在戦闘中のボスの進捗節目
+    private GameObject currentMilestoneEnemy; // 現在の中ボスまたはボス
     public bool isPlaying = true; // 戦闘中フラグ
     private bool stopScroll;
 
@@ -110,20 +118,39 @@ public class BattleManager : MonoBehaviour
         if (!isPlaying || runtimePlayer == null)
             return;
 
-        // 背景と進捗はスクロール中のみ更新
-        if (!stopScroll)
+        // ボス戦中と節目の敵待機中は進捗を止め、通常時は背景と進捗を進める
+        if (!stopScroll && pendingMilestoneProgress == 0 && activeMilestoneProgress == 0)
         {
             ScrollBackground();
             ScrollGround();
-            progressDistance += progressPerSecond * Time.deltaTime;
+            float nextProgress = progressDistance + progressPerSecond * Time.deltaTime;
+            if (nextProgress >= nextMilestoneProgress)
+            {
+                progressDistance = nextMilestoneProgress;
+                pendingMilestoneProgress = nextMilestoneProgress;
+                nextMilestoneProgress += 50;
+                spawnTimer = 0f;
+            }
+            else
+            {
+                progressDistance = nextProgress;
+            }
             UpdateProgressText();
         }
 
-        spawnTimer += Time.deltaTime;
-        if (spawnTimer >= enemySpawnInterval)
+        // 節目では通常敵が画面からいなくなってから中ボスかボスを1体だけ生成
+        if (pendingMilestoneProgress > 0)
         {
-            spawnTimer = 0f;
-            SpawnEnemy();
+            TrySpawnMilestoneEnemy();
+        }
+        else if (activeMilestoneProgress == 0)
+        {
+            spawnTimer += Time.deltaTime;
+            if (spawnTimer >= enemySpawnInterval)
+            {
+                spawnTimer = 0f;
+                SpawnEnemy();
+            }
         }
 
         CheckEnemyPositions();
@@ -333,6 +360,14 @@ public class BattleManager : MonoBehaviour
 
             if (enemy.transform.position.x < -enemySpawnX)
             {
+                // ボスが画面外へ抜けた場合は撃破扱いにせず、同じ節目で再出現させる
+                if (enemy == currentMilestoneEnemy)
+                {
+                    pendingMilestoneProgress = activeMilestoneProgress;
+                    activeMilestoneProgress = 0;
+                    currentMilestoneEnemy = null;
+                }
+
                 Destroy(enemy);
                 spawnedEnemies.RemoveAt(i);
             }
@@ -374,12 +409,17 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     private void SpawnEnemy()
     {
-        if (db_EnemyList == null || db_EnemyList.ItemList == null || db_EnemyList.ItemList.Count == 0)
-            return;
-
         var enemyTemplate = GetRandomEnemyData();
+        SpawnEnemy(enemyTemplate);
+    }
+
+    /// <summary>
+    /// 指定されたデータを使って敵を生成する
+    /// </summary>
+    private GameObject SpawnEnemy(D_Ch_StatusData enemyTemplate)
+    {
         if (enemyTemplate == null || enemyTemplate.Character == null)
-            return;
+            return null;
 
         int level = Mathf.Max(1, Mathf.FloorToInt(progressDistance / 10f) + 1);
         var runtimeEnemy = EnemyStatSettings(enemyTemplate, level);
@@ -417,6 +457,45 @@ public class BattleManager : MonoBehaviour
 
         SetEnemyVisual(enemyObject, enemyTemplate.DataIcon);
         spawnedEnemies.Add(enemyObject);
+        return enemyObject;
+    }
+
+    /// <summary>
+    /// 節目に到達した後、通常敵が残っていなければ中ボスまたはボスを出現させる
+    /// </summary>
+    private void TrySpawnMilestoneEnemy()
+    {
+        foreach (var enemy in spawnedEnemies)
+        {
+            if (enemy != null)
+                return;
+        }
+
+        D_Ch_StatusData milestoneEnemy = pendingMilestoneProgress % 100 == 0 ? bossData : midBossData;
+        if (milestoneEnemy == null || milestoneEnemy.Character == null)
+        {
+            Debug.LogError($"[BattleManager] 進捗{pendingMilestoneProgress}のボスデータまたはCharacterが設定されていません。");
+            return;
+        }
+
+        currentMilestoneEnemy = SpawnEnemy(milestoneEnemy);
+        if (currentMilestoneEnemy == null)
+            return;
+
+        activeMilestoneProgress = pendingMilestoneProgress;
+        pendingMilestoneProgress = 0;
+    }
+
+    /// <summary>
+    /// ボス撃破を受け取り、次の進捗へ進める
+    /// </summary>
+    public void OnEnemyDefeated(EnemyBehavior defeatedEnemy)
+    {
+        if (defeatedEnemy == null || defeatedEnemy.gameObject != currentMilestoneEnemy)
+            return;
+
+        currentMilestoneEnemy = null;
+        activeMilestoneProgress = 0;
     }
 
     /// <summary>
@@ -424,18 +503,24 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     private D_Ch_StatusData GetRandomEnemyData()
     {
-        if (db_EnemyList.ItemList == null || db_EnemyList.ItemList.Count == 0)
+        var databaseEnemyList = db_EnemyList?.ItemList;
+        if (databaseEnemyList == null || databaseEnemyList.Count == 0)
             return null;
 
-        int index = Random.Range(0, db_EnemyList.ItemList.Count);
-        for (int i = 0; i < db_EnemyList.ItemList.Count; i++)
+        bool useLatePhase = progressDistance % 100f >= 50f;
+        var enemyList = new List<D_Ch_StatusData>();
+        foreach (var enemy in databaseEnemyList)
         {
-            var enemy = db_EnemyList.ItemList[(index + i) % db_EnemyList.ItemList.Count];
-            if (enemy != null)
-                return enemy;
+            if (enemy == null || enemy.Character == null)
+                continue;
+
+            // Enemy Listには全通常敵を登録し、後半リストで前半・後半の抽選対象を分ける
+            bool isLatePhaseEnemy = latePhaseEnemyList.Contains(enemy);
+            if (isLatePhaseEnemy == useLatePhase)
+                enemyList.Add(enemy);
         }
 
-        return null;
+        return enemyList.Count > 0 ? enemyList[Random.Range(0, enemyList.Count)] : null;
     }
 
     /// <summary>
@@ -528,6 +613,11 @@ public class BattleManager : MonoBehaviour
         ClearSpawnedWeapons();
 
         progressDistance = 0f;
+        spawnTimer = 0f;
+        nextMilestoneProgress = 50;
+        pendingMilestoneProgress = 0;
+        activeMilestoneProgress = 0;
+        currentMilestoneEnemy = null;
         UpdateProgressText();
 
         yield return new WaitForSeconds(1f);

@@ -17,7 +17,6 @@ MonoBehaviour:
   ItemDescription: "森で拾える丈夫な木の棒。ゴブリンが持ち歩いていることもある。"
   EfficacyItemDescription: "鍛冶素材効果：最大HP+0、最大MP+0、攻撃+2、魔力+0、防御+0、魔法防御+0、速度+2、会心+0"
 
-'
   rarity: 0
   attribute: 0
   kinds: 0

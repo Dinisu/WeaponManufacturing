@@ -21,19 +21,19 @@ MonoBehaviour:
     MaxMpup: 0
     Attackup: 1
     Magicup: 0
-    Defenceup: 1
+    Defenceup: 0
     MagicDefenseup: 1
     Speedup: 0
   attribute: 0
-  maxhp: 20
-  hp: 20
+  maxhp: 18
+  hp: 18
   maxmp: 5
   mp: 5
-  attack: 10
+  attack: 5
   magic: 0
   defense: 2
   magicDefense: 2
-  speed: 100
+  speed: 115
   criticalRate: 0
   money: 0
   Accessories1: {fileID: 0}
@@ -45,5 +45,7 @@ MonoBehaviour:
   DataIcon: {fileID: 21300000, guid: bf1ec6d0f702cf64aa0dcef1dde074e1, type: 3}
   DroppedItems:
   - DroppedItem: {fileID: 11400000, guid: 463d0aa0f1368a145bf8ee386c548e5b, type: 2}
-    Droprate: 50
+    Droprate: 40
+  - DroppedItem: {fileID: 11400000, guid: b4a165f09db4420da1cf8d97f99477cf, type: 2}
+    Droprate: 8
   Event: {fileID: 0}
