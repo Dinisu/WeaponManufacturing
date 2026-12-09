@@ -16,12 +16,13 @@ MonoBehaviour:
   id: 1
   ItemDescription: "\u4E00\u822C\u7684\u306A\u9244\u306E\u5263"
   rarity: 0
+  weapon_Or_Armor: 0
   attribute: 0
   maxhp: 50
   hp: 50
   maxmp: 10
   mp: 10
-  attack: 5
+  attack: 6
   magic: 3
   defense: 0
   magicDefense: 0
@@ -29,9 +30,22 @@ MonoBehaviour:
   criticalRate: 0.05
   Accessories1: {fileID: 0}
   Accessories2: {fileID: 0}
-  SkillList: []
+  SkillList:
+  - {fileID: 11400000, guid: 0ef52d336e0c4361bf7b4992cea3c3c2, type: 2}
   ActiveBuffs: []
   ActiveBuffs_It: []
-  DataIcon: {fileID: -65725288881123977, guid: ff7a83b3f05541a449c60d6fc92a13c0, type: 3}
+  price: 71
+  DataIcon: {fileID: 7226691843699115844, guid: 4870c32780da41e42898cc9abd18fb92, type: 3}
   Character: {fileID: 8923146222536966875, guid: aa2b918b94ffa844897df2ad6e71aaec, type: 3}
   B_Icon: {fileID: 2067552422183913671, guid: 937c6021ddd0e604bb6ccf8f9752ae46, type: 3}
+  hasOriginalStats: 1
+  originalMaxHp: 50
+  originalHp: 50
+  originalMaxMp: 10
+  originalMp: 10
+  originalAttack: 5
+  originalMagic: 3
+  originalDefense: 0
+  originalMagicDefense: 0
+  originalSpeed: 1
+  originalCriticalRate: 0.05
