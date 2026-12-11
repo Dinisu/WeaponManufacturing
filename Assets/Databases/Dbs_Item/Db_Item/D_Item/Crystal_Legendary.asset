@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8f649b18aab3e44aa8e633b768b9696, type: 3}
+  m_Name: Crystal_Legendary
+  m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_It_StatusData
+  name: "\u30AF\u30EA\u30B9\u30BF\u30EB\uFF08Legendary\uFF09"
+  id: 143
+  ItemDescription: "\u9B54\u529B\u3092\u5E2F\u3073\u305F\u7D50\u6676\u3002\u30A8\u30F3\u30C1\u30E3\u30F3\u30C8\u306B\u4F7F\u3046\u3068\u3001\u52B9\u679C\u306E\u7A2E\u985E\u306F\u30E9\u30F3\u30C0\u30E0\u306B\u6C7A\u307E\u308B\u3002"
+  EfficacyItemDescription: "Legendary\u306E\u30A8\u30F3\u30C1\u30E3\u30F3\u30C8\u304C\u9078\u3070\u308C\u3084\u3059\u304F\u306A\u308B\u3002\u3053\u306E\u7D20\u6750\u304C\u5BC4\u4E0E\u3059\u308B\u52B9\u679C\u306E\u7A2E\u985E\u306F\u30E9\u30F3\u30C0\u30E0\u3002"
+  rarity: 4
+  attribute: 0
+  kinds: 7
+  buff_DeBuff_kind: 0
+  Equipment:
+    MaxHpup: 0
+    MaxMpup: 0
+    Attackup: 0
+    Magicup: 0
+    Defenseup: 0
+    MagicDefenseup: 0
+    Speedup: 0
+    Criticalup: 0
+  efficacy1: 0
+  efficacy2: 0
+  criticalRate: 0
+  duration: 0
+  number: 88
+  price: 30
+  DataIcon: {fileID: 3167950748557353231, guid: 77ff7d15438b531469d6865ebc16f2b5, type: 3}
+  Effect: {fileID: 0}
+  SoundEffects: {fileID: 0}
+  Event: {fileID: 0}

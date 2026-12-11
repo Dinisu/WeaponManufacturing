@@ -35,7 +35,7 @@ MonoBehaviour:
   duration: 0
   number: 88
   price: 0
-  DataIcon: {fileID: 0}
+  DataIcon: {fileID: 9173977995526542543, guid: f14fec6168dd1d84db35d471daee6136, type: 3}
   Effect: {fileID: 0}
   SoundEffects: {fileID: 0}
   Event: {fileID: 0}

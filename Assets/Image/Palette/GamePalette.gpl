@@ -1,0 +1,27 @@
+GIMP Palette
+Name: GamePalette
+Columns: 6
+#
+ 32  33  43  Deep Shadow
+ 53  55  70  Dark Gray
+ 98 100 119  Gray
+160 161 170  Light Gray
+228 223 210  Off White
+255 245 230  White
+112  47  61  Dark Red
+185  71  76  Red
+228 122  69  Orange
+245 196  94  Yellow
+ 48  63 101  Dark Blue
+ 72 111 165  Blue
+118 181 209  Light Blue
+163 226 220  Cyan
+ 53  76  66  Dark Green
+ 96 132  91  Green
+162 184 121  Light Green
+105  74  61  Brown
+181 138  97  Light Brown
+118  84 143  Purple
+177 140 203  Light Purple
+216 137 165  Pink
+214 172  89  Gold
