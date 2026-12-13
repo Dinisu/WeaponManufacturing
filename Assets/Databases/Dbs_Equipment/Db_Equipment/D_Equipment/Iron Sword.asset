@@ -35,7 +35,7 @@ MonoBehaviour:
   ActiveBuffs: []
   ActiveBuffs_It: []
   price: 71
-  DataIcon: {fileID: 7226691843699115844, guid: 4870c32780da41e42898cc9abd18fb92, type: 3}
+  DataIcon: {fileID: -65725288881123977, guid: ff7a83b3f05541a449c60d6fc92a13c0, type: 3}
   Character: {fileID: 8923146222536966875, guid: aa2b918b94ffa844897df2ad6e71aaec, type: 3}
   B_Icon: {fileID: 2067552422183913671, guid: 937c6021ddd0e604bb6ccf8f9752ae46, type: 3}
   hasOriginalStats: 1
