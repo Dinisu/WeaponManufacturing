@@ -127,7 +127,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: "\u9ED2\u9280\u306E\u77ED\u5263_\u4FEE\u6B63\u7248"
+  - name: "\u9ED2\u9280\u306E\u77ED\u5263"
     originalName: 
     pivot: {x: 0.5555556, y: -0.2702703}
     alignment: 9

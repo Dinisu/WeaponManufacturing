@@ -261,7 +261,7 @@ Legendaryは、固有の由来や技術が武器全体の輪郭・材質・部�
 - 第5段階のCommon・Uncommonの比較では、片手剣と槍の2種を対象とした。
 - 承認済みRareの正式なAseprite参照先は [Rare/](Rare/)。ファイル名の「_試作」は保存時の名称で、以下の3点は承認済みの参考資料として扱う。
   - 片手剣　[鉄の剣.aseprite](Common/鉄の剣.aseprite)（Common）、[精鋼の片手剣.aseprite](Uncommon/精鋼の片手剣.aseprite)（Uncommon）、[月銀の片手剣_試作.aseprite](Rare/月銀の片手剣_試作.aseprite)（Rare）
-  - 大剣　[大剣_比率再制作_完成版.aseprite](Common/大剣_比率再制作_完成版.aseprite)（Common）、[精鋼の大剣.aseprite](Uncommon/精鋼の大剣.aseprite)（Uncommon）、[赤銅象嵌の大剣_試作.aseprite](Rare/赤銅象嵌の大剣_試作.aseprite)（Rare）
+  - 大剣　[大剣.aseprite](Common/大剣.aseprite)（Common）、[精鋼の大剣.aseprite](Uncommon/精鋼の大剣.aseprite)（Uncommon）、[赤銅象嵌の大剣_試作.aseprite](Rare/赤銅象嵌の大剣_試作.aseprite)（Rare）
   - 槍　[槍_比率再制作_完成版.aseprite](Common/槍_比率再制作_完成版.aseprite)（Common）、[精鋼の槍.aseprite](Uncommon/精鋼の槍.aseprite)（Uncommon）、[紫鋼の槍_試作.aseprite](Rare/紫鋼の槍_試作.aseprite)（Rare）
 - 月銀の片手剣の既存PNG・比較プレビューは、現行Asepriteデータの代わりに用いない。現行Asepriteと原寸PNGの比較では46ピクセルの差がある。
 - 承認済みEpicの正式なAseprite参照先は [Epic/](Epic/)。ファイル名の「_試作」は保存時の名称で、以下の3点は承認済みの参考資料として扱う。

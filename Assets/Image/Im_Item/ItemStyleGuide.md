@@ -84,7 +84,7 @@
 Baseは輪郭と塊、Materialは成分や色面、Shadowは影、Highlightは受光面、Detailは内部の層や細部。発光・魔力表現を加える場合は独立したEffectに置き、非表示でも物体として成立させる。不要な空レイヤーを作らない。
 
 ## 15. 保存と命名
-既存の `Assets/Image/Im_Item/` 直下に日本語名の編集元を置く。試作は `<表示名>_試作.aseprite`、透過PNGも同じ語幹。確認画像は既存の `Preview/`。修正は別名で保存し、同名別品にはデータファイル名等の識別子を添える。Aseprite Importerの設定、既存画像とDataIconは維持する。
+既存の `Assets/Image/Im_Item/` 直下に日本語名の編集元を置く。編集元は `<表示名>.aseprite`、透過PNGも同じ語幹にする。同名のクリスタルはレア度を添えて区別する。確認画像は既存の `Preview/` に置く。Aseprite Importerの設定、既存画像とDataIconは維持する。
 
 ## 16. 制作手順
 1. 入力は**アイテムIDまたはゲーム内の表示名**。第4章の手順で検索リストのGUIDを個別データに解決し、数値は `id`、表示名はエスケープを復元した `name` に完全一致させる。一致が1件ならそのアセットで制作を始める。例として「101」は `Wooden stick.asset`、「翠晶石」は `ThunderCrystal.asset`。
@@ -113,34 +113,34 @@ Baseは輪郭と塊、Materialは成分や色面、Shadowは影、Highlightは�
 
 | ID・データ | 表示名・レアリティ | 説明 | 画像への反映・Aseprite編集元 |
 |---|---|---|---|
-| 101・[Wooden stick.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Wooden%20stick.asset) | 木の棒・Common | 丈夫な木の棒。ゴブリンが持ち歩いていることもある。 | 丈夫そうな太さの斜めの棒。節と切り口、長手に沿う茶色の木目。[木の棒_修正版.aseprite](木の棒_修正版.aseprite) |
-| 102・[Stone.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Stone.asset) | 石・Common | 地面や洞窟で見つかる、一般的な石材。 | 低彩度の一塊。大きな割れ面と短い亀裂で自然石を示す。[石_修正版.aseprite](石_修正版.aseprite) |
-| 103・[Iron.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Iron.asset) | 鉄・Uncommon | 鍛冶の基礎となる金属素材。 | 従来のインゴット形を踏襲し、明るい面取り、暗い側面、短い反射で鉄の厚みを示す。[鉄_修正版.aseprite](鉄_修正版.aseprite) |
-| 104・[CopperOre.asset](../../Databases/Dbs_Item/Db_Item/D_Item/CopperOre.asset) | 森の赤銅鉱・Common | 森の浅い地層から採れる、ありふれた赤銅鉱。 | 横長の母岩を赤銅色の鉱脈が横切る。短い強反射を鉱物部分に置く。[森の赤銅鉱_試作.aseprite](森の赤銅鉱_試作.aseprite) |
-| 114・[ThunderCrystal.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ThunderCrystal.asset) | 翠晶石・Uncommon | 森の地中で育つ、魔力を帯びた緑色の結晶。 | 共通の根元から伸びる高さの違う緑の結晶。短い内部反射で魔力を示唆する。[翠晶石_試作.aseprite](翠晶石_試作.aseprite) |
-| 115・[StarsteelOre.asset](../../Databases/Dbs_Item/Db_Item/D_Item/StarsteelOre.asset) | 古森の琥珀塊・Rare | 古森の樹液が長い年月をかけて固まった琥珀。 | 滴形、暗い外皮、橙〜黄色の内部を走る層で、長く固まった樹脂を表す。[古森の琥珀塊_試作.aseprite](古森の琥珀塊_試作.aseprite) |
-| 105・[OakSpiritwood.asset](../../Databases/Dbs_Item/Db_Item/D_Item/OakSpiritwood.asset) | 若木の枝材・Common | 森で手に入る、軽く加工しやすい若木の枝。 | 分岐と淡い木口で、木の棒より若く細い枝を表す。[若木の枝材_試作.aseprite](若木の枝材_試作.aseprite) |
-| 106・[ManaHerbBundle.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ManaHerbBundle.asset) | 森露草の束・Common | 森の朝露を含んだ薬草。わずかに魔力を帯びる。 | 数枚の葉を広げ、揃えた茎と結び目で束を示す。露は葉に付く小滴として描く。[森露草の束_修正版.aseprite](森露草の束_修正版.aseprite) |
-| 107・[WindWolfFang.asset](../../Databases/Dbs_Item/Db_Item/D_Item/WindWolfFang.asset) | 森狼の牙・Common | 森狼の鋭い牙。武器の刃や穂先を鍛えるための、森でよく見つかる素材。 | 太い根元から細い先端へ曲げ、象牙色の面と濃い内側で牙の厚みを示す。[森狼の牙_試作.aseprite](森狼の牙_試作.aseprite) |
-| 108・[RockbeastShell.asset](../../Databases/Dbs_Item/Db_Item/D_Item/RockbeastShell.asset) | 苔角獣の甲殻片・Common | 苔角獣の背を覆う硬い甲殻の欠片。防具や武器の芯材に使われる。 | 苔の付いた硬い板を重ね、縁に褐色の破断面を残す。[苔角獣の甲殻片_試作.aseprite](苔角獣の甲殻片_試作.aseprite) |
-| 109・[FireLizardScale.asset](../../Databases/Dbs_Item/Db_Item/D_Item/FireLizardScale.asset) | ゴブリンの錆びた刃・Common | 森ゴブリンが使い古した、錆びた粗末な刃。 | 古い刃の欠け、鈍い金属面、赤茶の錆を分ける。[ゴブリンの錆びた刃_試作.aseprite](ゴブリンの錆びた刃_試作.aseprite) |
-| 110・[MithrilSand.asset](../../Databases/Dbs_Item/Db_Item/D_Item/MithrilSand.asset) | 森ゴブリンの鍛鉄片・Uncommon | 森ゴブリンが鍛えた鉄の欠片。少量ながら丈夫。 | 灰白の鍛造面と青灰の破断面を組み合わせる。[森ゴブリンの鍛鉄片_試作.aseprite](森ゴブリンの鍛鉄片_試作.aseprite) |
-| 111・[MoonSilverOre.asset](../../Databases/Dbs_Item/Db_Item/D_Item/MoonSilverOre.asset) | 夜光鉱・Uncommon | 夜の森で淡く光る、少し珍しい鉱石。 | 母岩の中の青い鉱脈だけを淡く発光させる。[夜光鉱_試作.aseprite](夜光鉱_試作.aseprite) |
-| 112・[SpiritTreeBranch.asset](../../Databases/Dbs_Item/Db_Item/D_Item/SpiritTreeBranch.asset) | 深森の魔木枝・Uncommon | 森の奥で長い年月を過ごした魔木の枝。 | 古い枝の分岐、濃い樹皮、短い木目で若木と区別する。[深森の魔木枝_試作.aseprite](深森の魔木枝_試作.aseprite) |
-| 113・[WyvernScale.asset](../../Databases/Dbs_Item/Db_Item/D_Item/WyvernScale.asset) | 大森バットの厚翼膜・Uncommon | 大きな森バットの厚く丈夫な翼膜。 | 紫褐色の膜に太い折れ筋と波打つ縁を残す。[大森バットの厚翼膜_試作.aseprite](大森バットの厚翼膜_試作.aseprite) |
-| 116・[DragonboneCore.asset](../../Databases/Dbs_Item/Db_Item/D_Item/DragonboneCore.asset) | 樹精の芯核・Rare | 樹精の中心部に宿る、濃い魔力を持つ芯核。 | 曲がった根の木質部で、暗緑の芯を一部包む。[樹精の芯核_修正版.aseprite](樹精の芯核_修正版.aseprite) |
-| 117・[AbyssCrystalCore.asset](../../Databases/Dbs_Item/Db_Item/D_Item/AbyssCrystalCore.asset) | 深森の魔晶核・Rare | 森の深部で稀に見つかる、魔力を蓄えた晶核。 | 暗い紫の晶面を割り、中心に青い内部面を露出させる。[深森の魔晶核_修正版.aseprite](深森の魔晶核_修正版.aseprite) |
-| 118・[SpiritSilverIngot.asset](../../Databases/Dbs_Item/Db_Item/D_Item/SpiritSilverIngot.asset) | 霊銀樹の凝晶・Rare | 霊銀樹の樹液が結晶化した、希少な鍛冶素材。 | 樹液が流れた向きを、根元でつながる銀青色の結晶稜で表す。[霊銀樹の凝晶_修正版.aseprite](霊銀樹の凝晶_修正版.aseprite) |
-| 119・[AzureOrichalcum.asset](../../Databases/Dbs_Item/Db_Item/D_Item/AzureOrichalcum.asset) | 千年樹の心材・Epic | 千年を越える古木の中心部から採れる、強靭な木材。 | 角のある厚い割り材。扇状の年輪と赤褐色の芯を木口から長手へつなぐ。[千年樹の心材_修正版.aseprite](千年樹の心材_修正版.aseprite) |
-| 120・[ElderDragonHeart.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ElderDragonHeart.asset) | マタンゴの王胞子核・Epic | 森のボス、マタンゴに由来する強力な胞子核。 | 菌質の層が重なり、露出した内側に橙色の胞子が集まる。[マタンゴの王胞子核_修正版.aseprite](マタンゴの王胞子核_修正版.aseprite) |
-| 121・[DivineStarIron.asset](../../Databases/Dbs_Item/Db_Item/D_Item/DivineStarIron.asset) | 世界樹の原初核・Legendary | 森の伝承に語られる世界樹。その始まりの力を宿す核。 | 枝分かれする根が明るい種を包む。根・種・外形に始まりの意匠を集約する。[世界樹の原初核_修正版.aseprite](世界樹の原初核_修正版.aseprite) |
-| 0・[Crystal.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal.asset) | クリスタル・Common | 粗い魔力を帯びた小さな結晶。エンチャント素材として使われる。 | 小さな粗い結晶群。[クリスタル_試作.aseprite](クリスタル_試作.aseprite) |
-| 0・[Crystal_Attack.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Attack.asset) | 攻撃クリスタル・Common | エンチャント時に攻撃系スキルが選ばれやすくなる素材。 | 縦長の尖った主稜。[攻撃クリスタル_試作.aseprite](攻撃クリスタル_試作.aseprite) |
-| 0・[Crystal_Critical.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Critical.asset) | 会心クリスタル・Common | エンチャント時に会心系スキルが選ばれやすくなる素材。 | 角が張るひし形の面。[会心クリスタル_試作.aseprite](会心クリスタル_試作.aseprite) |
-| 0・[Crystal_Defense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Defense.asset) | 防御クリスタル・Common | エンチャント時に防御系スキルが選ばれやすくなる素材。 | 低く幅のある面。[防御クリスタル_試作.aseprite](防御クリスタル_試作.aseprite) |
-| 0・[Crystal_Magic.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Magic.asset) | 魔力クリスタル・Common | エンチャント時に魔力系スキルが選ばれやすくなる素材。 | 高さと向きの異なる二つの結晶面。[魔力クリスタル_試作.aseprite](魔力クリスタル_試作.aseprite) |
-| 0・[Crystal_MagicDefense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_MagicDefense.asset) | 魔法防御クリスタル・Common | エンチャント時に魔法防御系スキルが選ばれやすくなる素材。 | 広く分かれた稜と暗い接合部。[魔法防御クリスタル_試作.aseprite](魔法防御クリスタル_試作.aseprite) |
-| 0・[Crystal_Speed.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Speed.asset) | 速度クリスタル・Common | エンチャント時に速度系スキルが選ばれやすくなる素材。 | 一方向に伸びる細長い稜。[速度クリスタル_試作.aseprite](速度クリスタル_試作.aseprite) |
+| 101・[Wooden stick.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Wooden%20stick.asset) | 木の棒・Common | 丈夫な木の棒。ゴブリンが持ち歩いていることもある。 | 丈夫そうな太さの斜めの棒。節と切り口、長手に沿う茶色の木目。[木の棒.aseprite](木の棒.aseprite) |
+| 102・[Stone.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Stone.asset) | 石・Common | 地面や洞窟で見つかる、一般的な石材。 | 低彩度の一塊。大きな割れ面と短い亀裂で自然石を示す。[石.aseprite](石.aseprite) |
+| 103・[Iron.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Iron.asset) | 鉄・Uncommon | 鍛冶の基礎となる金属素材。 | 従来のインゴット形を踏襲し、明るい面取り、暗い側面、短い反射で鉄の厚みを示す。[鉄.aseprite](鉄.aseprite) |
+| 104・[CopperOre.asset](../../Databases/Dbs_Item/Db_Item/D_Item/CopperOre.asset) | 森の赤銅鉱・Common | 森の浅い地層から採れる、ありふれた赤銅鉱。 | 横長の母岩を赤銅色の鉱脈が横切る。短い強反射を鉱物部分に置く。[森の赤銅鉱.aseprite](森の赤銅鉱.aseprite) |
+| 114・[ThunderCrystal.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ThunderCrystal.asset) | 翠晶石・Uncommon | 森の地中で育つ、魔力を帯びた緑色の結晶。 | 共通の根元から伸びる高さの違う緑の結晶。短い内部反射で魔力を示唆する。[翠晶石.aseprite](翠晶石.aseprite) |
+| 115・[StarsteelOre.asset](../../Databases/Dbs_Item/Db_Item/D_Item/StarsteelOre.asset) | 古森の琥珀塊・Rare | 古森の樹液が長い年月をかけて固まった琥珀。 | 滴形、暗い外皮、橙〜黄色の内部を走る層で、長く固まった樹脂を表す。[古森の琥珀塊.aseprite](古森の琥珀塊.aseprite) |
+| 105・[OakSpiritwood.asset](../../Databases/Dbs_Item/Db_Item/D_Item/OakSpiritwood.asset) | 若木の枝材・Common | 森で手に入る、軽く加工しやすい若木の枝。 | 分岐と淡い木口で、木の棒より若く細い枝を表す。[若木の枝材.aseprite](若木の枝材.aseprite) |
+| 106・[ManaHerbBundle.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ManaHerbBundle.asset) | 森露草の束・Common | 森の朝露を含んだ薬草。わずかに魔力を帯びる。 | 数枚の葉を広げ、揃えた茎と結び目で束を示す。露は葉に付く小滴として描く。[森露草の束.aseprite](森露草の束.aseprite) |
+| 107・[WindWolfFang.asset](../../Databases/Dbs_Item/Db_Item/D_Item/WindWolfFang.asset) | 森狼の牙・Common | 森狼の鋭い牙。武器の刃や穂先を鍛えるための、森でよく見つかる素材。 | 太い根元から細い先端へ曲げ、象牙色の面と濃い内側で牙の厚みを示す。[森狼の牙.aseprite](森狼の牙.aseprite) |
+| 108・[RockbeastShell.asset](../../Databases/Dbs_Item/Db_Item/D_Item/RockbeastShell.asset) | 苔角獣の甲殻片・Common | 苔角獣の背を覆う硬い甲殻の欠片。防具や武器の芯材に使われる。 | 苔の付いた硬い板を重ね、縁に褐色の破断面を残す。[苔角獣の甲殻片.aseprite](苔角獣の甲殻片.aseprite) |
+| 109・[FireLizardScale.asset](../../Databases/Dbs_Item/Db_Item/D_Item/FireLizardScale.asset) | ゴブリンの錆びた刃・Common | 森ゴブリンが使い古した、錆びた粗末な刃。 | 古い刃の欠け、鈍い金属面、赤茶の錆を分ける。[ゴブリンの錆びた刃.aseprite](ゴブリンの錆びた刃.aseprite) |
+| 110・[MithrilSand.asset](../../Databases/Dbs_Item/Db_Item/D_Item/MithrilSand.asset) | 森ゴブリンの鍛鉄片・Uncommon | 森ゴブリンが鍛えた鉄の欠片。少量ながら丈夫。 | 灰白の鍛造面と青灰の破断面を組み合わせる。[森ゴブリンの鍛鉄片.aseprite](森ゴブリンの鍛鉄片.aseprite) |
+| 111・[MoonSilverOre.asset](../../Databases/Dbs_Item/Db_Item/D_Item/MoonSilverOre.asset) | 夜光鉱・Uncommon | 夜の森で淡く光る、少し珍しい鉱石。 | 母岩の中の青い鉱脈だけを淡く発光させる。[夜光鉱.aseprite](夜光鉱.aseprite) |
+| 112・[SpiritTreeBranch.asset](../../Databases/Dbs_Item/Db_Item/D_Item/SpiritTreeBranch.asset) | 深森の魔木枝・Uncommon | 森の奥で長い年月を過ごした魔木の枝。 | 古い枝の分岐、濃い樹皮、短い木目で若木と区別する。[深森の魔木枝.aseprite](深森の魔木枝.aseprite) |
+| 113・[WyvernScale.asset](../../Databases/Dbs_Item/Db_Item/D_Item/WyvernScale.asset) | 大森バットの厚翼膜・Uncommon | 大きな森バットの厚く丈夫な翼膜。 | 紫褐色の膜に太い折れ筋と波打つ縁を残す。[大森バットの厚翼膜.aseprite](大森バットの厚翼膜.aseprite) |
+| 116・[DragonboneCore.asset](../../Databases/Dbs_Item/Db_Item/D_Item/DragonboneCore.asset) | 樹精の芯核・Rare | 樹精の中心部に宿る、濃い魔力を持つ芯核。 | 曲がった根の木質部で、暗緑の芯を一部包む。[樹精の芯核.aseprite](樹精の芯核.aseprite) |
+| 117・[AbyssCrystalCore.asset](../../Databases/Dbs_Item/Db_Item/D_Item/AbyssCrystalCore.asset) | 深森の魔晶核・Rare | 森の深部で稀に見つかる、魔力を蓄えた晶核。 | 暗い紫の晶面を割り、中心に青い内部面を露出させる。[深森の魔晶核.aseprite](深森の魔晶核.aseprite) |
+| 118・[SpiritSilverIngot.asset](../../Databases/Dbs_Item/Db_Item/D_Item/SpiritSilverIngot.asset) | 霊銀樹の凝晶・Rare | 霊銀樹の樹液が結晶化した、希少な鍛冶素材。 | 樹液が流れた向きを、根元でつながる銀青色の結晶稜で表す。[霊銀樹の凝晶.aseprite](霊銀樹の凝晶.aseprite) |
+| 119・[AzureOrichalcum.asset](../../Databases/Dbs_Item/Db_Item/D_Item/AzureOrichalcum.asset) | 千年樹の心材・Epic | 千年を越える古木の中心部から採れる、強靭な木材。 | 角のある厚い割り材。扇状の年輪と赤褐色の芯を木口から長手へつなぐ。[千年樹の心材.aseprite](千年樹の心材.aseprite) |
+| 120・[ElderDragonHeart.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ElderDragonHeart.asset) | マタンゴの王胞子核・Epic | 森のボス、マタンゴに由来する強力な胞子核。 | 菌質の層が重なり、露出した内側に橙色の胞子が集まる。[マタンゴの王胞子核.aseprite](マタンゴの王胞子核.aseprite) |
+| 121・[DivineStarIron.asset](../../Databases/Dbs_Item/Db_Item/D_Item/DivineStarIron.asset) | 世界樹の原初核・Legendary | 森の伝承に語られる世界樹。その始まりの力を宿す核。 | 枝分かれする根が明るい種を包む。根・種・外形に始まりの意匠を集約する。[世界樹の原初核.aseprite](世界樹の原初核.aseprite) |
+| 0・[Crystal.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal.asset) | クリスタル・Common | 粗い魔力を帯びた小さな結晶。エンチャント素材として使われる。 | 小さな粗い結晶群。[クリスタル.aseprite](クリスタル.aseprite) |
+| 0・[Crystal_Attack.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Attack.asset) | 攻撃クリスタル・Common | エンチャント時に攻撃系スキルが選ばれやすくなる素材。 | 縦長の尖った主稜。[攻撃クリスタル.aseprite](攻撃クリスタル.aseprite) |
+| 0・[Crystal_Critical.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Critical.asset) | 会心クリスタル・Common | エンチャント時に会心系スキルが選ばれやすくなる素材。 | 角が張るひし形の面。[会心クリスタル.aseprite](会心クリスタル.aseprite) |
+| 0・[Crystal_Defense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Defense.asset) | 防御クリスタル・Common | エンチャント時に防御系スキルが選ばれやすくなる素材。 | 低く幅のある面。[防御クリスタル.aseprite](防御クリスタル.aseprite) |
+| 0・[Crystal_Magic.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Magic.asset) | 魔力クリスタル・Common | エンチャント時に魔力系スキルが選ばれやすくなる素材。 | 高さと向きの異なる二つの結晶面。[魔力クリスタル.aseprite](魔力クリスタル.aseprite) |
+| 0・[Crystal_MagicDefense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_MagicDefense.asset) | 魔法防御クリスタル・Common | エンチャント時に魔法防御系スキルが選ばれやすくなる素材。 | 広く分かれた稜と暗い接合部。[魔法防御クリスタル.aseprite](魔法防御クリスタル.aseprite) |
+| 0・[Crystal_Speed.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Speed.asset) | 速度クリスタル・Common | エンチャント時に速度系スキルが選ばれやすくなる素材。 | 一方向に伸びる細長い稜。[速度クリスタル.aseprite](速度クリスタル.aseprite) |
 
 ### 全28点の検証記録
 

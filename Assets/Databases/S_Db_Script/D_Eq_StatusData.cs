@@ -164,6 +164,8 @@ namespace App.BaseSystem.DataStores.ScriptableObjects.Status
 
         [SerializeField, Header("データアイコン画像")]
         public Sprite DataIcon;
+        // 鍛冶で選んだ画像の保存用キー。
+        public string ForgedIconKey { get; set; }
 
         [SerializeField, Header("外見")]
         public GameObject Character;

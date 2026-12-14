@@ -101,7 +101,7 @@ V1〜3は固定6列・セル105.5×105.5、余白は左1／右0／上1／下5。
 |ID・カテゴリ／素材名|対象パス・Prefabと用途|現行・状態|推奨原画／Image Type・Border|状態差分・共用範囲|優先度／進捗|
 |---|---|---|---|---|---|
 |W01 窓／詳細窓|Canvas → ItemDetailsPanel・WeaponDetailsPanel 各根Image。ホバー情報の地|詳細窓のAseprite Sprite、白Tint|64×64 Sliced 10/10/10/10|通常のみ、F/E/T/K共通|P1 Integrated|
-|B01 操作／基本ボタン|M → {Battle,Blacksmith,Enchantment,Buy And Sell,Warehouse}、F → StartForging、E → Start Enchanting、T → Buy/Sell Selection → {BuySelectionButton,SellSelectionButton}、T → Buy/Sell Field → Decision To Buy or Sell。Button＋Image|基本ボタン修正版 `_02` のAseprite Sprite|96×32 Sliced 12/9/12/8|1枚×Color Tint 5状態、10か所共通|P1 Integrated|
+|B01 操作／基本ボタン|M → {Battle,Blacksmith,Enchantment,Buy And Sell,Warehouse}、F → StartForging、E → Start Enchanting、T → Buy/Sell Selection → {BuySelectionButton,SellSelectionButton}、T → Buy/Sell Field → Decision To Buy or Sell。Button＋Image|基本ボタンのAseprite Sprite|96×32 Sliced 12/9/12/8|1枚×Color Tint 5状態、10か所共通|P1 Integrated|
 |S01 スロット／受け皿|F → SelectMaterial1〜2、E → SelectedWeapon・SelectMaterial1〜3、K → Equipped1〜4。親Image|受け皿のAseprite Sprite、白Tint|100×100 Simple|空／投入は子の有無、装備と素材共通|P1 Integrated|
 |R01 枠／品質枠|DataUI → Rarity、BuyAndSellDataUI → Rarity。ImageをItemUIで着色|透明余白を保持するPNG Sprite|100×100 Simple|白いマスク1枚×5色、V1〜5と選択先|P1 Integrated|
 |P01 パネル／一覧面|V1〜5のViewport自身のImage。スクロールしない地|一覧面のAseprite Sprite、白Tint|32×32 Sliced 1/1/1/1|通常共通。左1のため太い額縁不可|P1 Integrated|
@@ -150,7 +150,7 @@ W01は現行の暗い乗算色を含む案と、原画色をそのまま見せ�
 |ID|編集元・透過PNG|実寸・レイヤー数・使用色|
 |---|---|---|
 |W01|[Aseprite](詳細窓_試作.aseprite) / [PNG](詳細窓_試作.png)|64×64、5層、6色|
-|B01|[Aseprite](基本ボタン_試作_02.aseprite) / [PNG](基本ボタン_試作_02.png)|96×32、5層、8色|
+|B01|[Aseprite](基本ボタン.aseprite) / [PNG](基本ボタン_試作_02.png)|96×32、5層、8色|
 |S01|[Aseprite](受け皿_試作.aseprite) / [PNG](受け皿_試作.png)|100×100、4層、4色|
 |R01|[Aseprite](品質枠_試作.aseprite) / [PNG](品質枠_試作.png)|100×100、1層、純白1色|
 
@@ -158,7 +158,7 @@ W01は現行の暗い乗算色を含む案と、原画色をそのまま見せ�
 
 ### B01 承認済みの基本ボタン
 
-[Aseprite](基本ボタン_試作_02.aseprite)・[透過PNG](基本ボタン_試作_02.png)・[旧案と現行5状態の比較](Preview/基本ボタン_修正比較_Preview.png)。実画面での5状態は[組み込み記録](#p1-unity組み込み記録)を参照。
+[Aseprite](基本ボタン.aseprite)・[透過PNG](基本ボタン_試作_02.png)・[旧案と現行5状態の比較](Preview/基本ボタン_修正比較_Preview.png)。実画面での5状態は[組み込み記録](#p1-unity組み込み記録)を参照。
 
 茶革の縦帯を面取りした鋼の縁と真鍮の小鋲に変更。左上の明線と下辺の厚みで段差を出し、中央は既存の濃灰文字用に明るく保った。原寸96×32、5層、1フレーム、共通8色。Aseprite再読込後のPNGは全画素一致し、透過は切り角の40 px。推奨Borderは左12・下9・右12・上8 px、伸縮中心は72×15 px。実際の5サイズを想定した合成で鋲と切り角の形状を確認した。旧案は比較用。
 

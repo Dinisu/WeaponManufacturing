@@ -228,7 +228,7 @@ public class BlacksmithGameManager : MonoBehaviour
             material2.SeeRarity,
             score);
 
-        SetStatus(weapon, material1, material2, score);
+        float statMultiplier = SetStatus(weapon, material1, material2, score);
         // ステータス合計を武器の価格として設定する。
         // 武器データ共通の計算で、生成時ステータスを価格へ反映する。
         weapon.RecalculatePriceFromStats();
@@ -243,7 +243,8 @@ public class BlacksmithGameManager : MonoBehaviour
             material2.SeeAttribute);
 
         // アイコン
-        weapon.DataIcon = GetRandomIcon(weapon.SeeRarity);
+        weapon.DataIcon = WeaponIconCatalog.Select(weapon, statMultiplier, out string iconKey);
+        weapon.ForgedIconKey = iconKey;
         string iconName = weapon.DataIcon != null ? weapon.DataIcon.name : "武器";
         weapon.Name = $"{prefix}{iconName}";
 
@@ -297,7 +298,7 @@ public class BlacksmithGameManager : MonoBehaviour
     /// <summary>
     /// 武器ステータスの設定
     /// </summary>
-    private void SetStatus(D_Eq_StatusData weapon,D_It_StatusData material1, D_It_StatusData material2,int score)
+    private float SetStatus(D_Eq_StatusData weapon,D_It_StatusData material1, D_It_StatusData material2,int score)
     {
         //スコア10→10％上昇
         // スコア補正は1点ごとに0.5%、最大1.5倍とする。
@@ -327,6 +328,7 @@ public class BlacksmithGameManager : MonoBehaviour
 
         weapon.CriticalRate =
             Mathf.RoundToInt((material1.Equipment.Criticalup + material2.Equipment.Criticalup) * rate);
+        return rate;
     }
 
     /// <summary>レア度に応じた武器ステータス補正倍率を返す。</summary>
@@ -363,22 +365,4 @@ public class BlacksmithGameManager : MonoBehaviour
         return (Rarity)rarity;
     }
 
-    /// <summary>
-    /// 画像の設定
-    /// </summary>
-    private Sprite GetRandomIcon(Rarity rarity)
-    {
-        string path = $"Im_Equipment/{rarity}";
-
-        Sprite[] icons =
-            Resources.LoadAll<Sprite>(path);
-
-        if (icons.Length == 0)
-        {
-            Debug.LogWarning(path + " に画像がありません。");
-            return null;
-        }
-
-        return icons[Random.Range(0, icons.Length)];
-    }
 }

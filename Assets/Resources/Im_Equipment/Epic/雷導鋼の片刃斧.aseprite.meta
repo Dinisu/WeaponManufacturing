@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: da5bf50918d274440805b029343c34cb
+guid: d84ae182e9bd7484c8d95d73a72c703e
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: "\u96F7\u5C0E\u92FC\u306E\u7247\u5203\u65A7"
     originalName: 
-    pivot: {x: 0.5102041, y: -0.13043478}
+    pivot: {x: 0.48076925, y: -0.125}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -137,9 +137,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 49
-      height: 46
-    spriteID: d657f35757c3f194e8434e4278c78cc2
+      width: 52
+      height: 48
+    spriteID: ed03488b20829404494394b2595066e8
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,12 +153,12 @@ ScriptedImporter:
   asepriteLayers:
   - layerIndex: 0
     uuid:
-      value0: 2602832780
+      value0: 1793595722
       value1: 0
       value2: 0
       value3: 0
     guid: 0
-    name: "\u96F7\u5C0E\u92FC\u306E\u7247\u5203\u65A7"
+    name: "\u96F7\u5C0E\u92FC\u306E\u7247\u5203\u65A7_\u4FEE\u6B63\u7248"
     layerFlags: 0
     layerType: 0
     blendMode: 0
@@ -171,7 +171,7 @@ ScriptedImporter:
         y: 0
         width: 64
         height: 64
-      spriteId: d657f35757c3f194e8434e4278c78cc2
+      spriteId: ed03488b20829404494394b2595066e8
     linkedCells: []
     tileCells: []
     tileSetIndex: 0

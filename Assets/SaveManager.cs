@@ -18,7 +18,6 @@ public sealed class SaveManager
     private readonly Dictionary<string, D_Sk_StatusData> skills = new();
     private readonly Dictionary<string, D_Eq_StatusData> templates = new();
     private readonly Dictionary<D_Eq_StatusData, string> restoredTemplateKeys = new();
-    private readonly Dictionary<Rarity, Sprite[]> weaponIcons = new();
     private Db_It_StatusDataBase ownedItems;
     private Db_Eq_StatusDataBase ownedWeapons;
     private Db_Eq_StatusDataBase equippedWeapons;
@@ -240,6 +239,7 @@ public sealed class SaveManager
             attribute = weapon.SeeAttribute,
             price = weapon.Price,
             iconName = weapon.DataIcon != null ? weapon.DataIcon.name : "",
+            iconKey = weapon.ForgedIconKey,
             accessory1 = weapon.Accessories1 != null ? weapon.Accessories1.name : "",
             accessory2 = weapon.Accessories2 != null ? weapon.Accessories2.name : "",
             stats = weapon.CaptureSaveStats(),
@@ -326,14 +326,16 @@ public sealed class SaveManager
         weapon.SeeAttribute = entry.attribute;
         weapon.Price = entry.price;
         weapon.RestoreSaveStats(entry.stats);
-        if (!string.IsNullOrEmpty(entry.iconName) && (weapon.DataIcon == null || weapon.DataIcon.name != entry.iconName))
+        // 新規武器は固定キーを優先し、既存セーブは従来の Sprite 名で復元する。
+        weapon.ForgedIconKey = entry.iconKey;
+        var savedIcon = WeaponIconCatalog.FindByKey(entry.rarity, entry.iconKey);
+        if (savedIcon != null)
         {
-            if (!weaponIcons.TryGetValue(entry.rarity, out var icons))
-            {
-                icons = Resources.LoadAll<Sprite>($"Im_Equipment/{entry.rarity}");
-                weaponIcons.Add(entry.rarity, icons);
-            }
-            weapon.DataIcon = Array.Find(icons, icon => icon.name == entry.iconName);
+            weapon.DataIcon = savedIcon;
+        }
+        else if (!string.IsNullOrEmpty(entry.iconName) && (weapon.DataIcon == null || weapon.DataIcon.name != entry.iconName))
+        {
+            weapon.DataIcon = WeaponIconCatalog.FindSavedIconByName(entry.rarity, entry.iconName);
         }
         if (!string.IsNullOrEmpty(entry.accessory1) && items.TryGetValue(entry.accessory1, out var first))
             weapon.Accessories1 = first;
@@ -370,7 +372,7 @@ public sealed class SaveManager
     [Serializable]
     private sealed class WeaponEntry
     {
-        public string template, name, description, iconName, accessory1, accessory2;
+        public string template, name, description, iconName, iconKey, accessory1, accessory2;
         public int id, price;
         public Rarity rarity;
         public D_Eq_StatusData.Weapon_Or_Armor kind;
