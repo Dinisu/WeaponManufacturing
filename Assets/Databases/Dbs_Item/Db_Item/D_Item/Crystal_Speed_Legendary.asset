@@ -34,7 +34,7 @@ MonoBehaviour:
   criticalRate: 0
   duration: 0
   number: 88
-  price: 30
+  price: 480
   DataIcon: {fileID: -4632880510487868653, guid: 1b947070ab1719e448d82ac60b6a3f2c, type: 3}
   Effect: {fileID: 0}
   SoundEffects: {fileID: 0}

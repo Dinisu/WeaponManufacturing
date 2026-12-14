@@ -1,6 +1,7 @@
 using App.BaseSystem.DataStores.ScriptableObjects.Status;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -142,10 +143,15 @@ public class BuyAndSellManager : MonoBehaviour
         PrepareMode(TradeMode.Sell);
         if (possessedItemDatabase != null && possessedItemDatabase.ItemList != null)
         {
-            foreach (D_It_StatusData itemData in possessedItemDatabase.ItemList)
+            // 所持アイテムは種類、レア度、IDの順に生成する。
+            var possessedItems = possessedItemDatabase.ItemList
+                .Where(item => item != null && item.Number > 0)
+                .OrderBy(item => item.SeeKinds)
+                .ThenBy(item => item.SeeRarity)
+                .ThenBy(item => item.Id);
+
+            foreach (D_It_StatusData itemData in possessedItems)
             {
-                if (itemData == null || itemData.Number <= 0)
-                    continue;
                 ItemUI itemUI = CreateItemUI(itemData, possessionsOrMerchandiseField, null, true);
                 if (itemUI == null)
                     continue;
@@ -159,7 +165,12 @@ public class BuyAndSellManager : MonoBehaviour
         if (possessedEquipmentDatabase != null && possessedEquipmentDatabase.ItemList != null)
         {
             possessedEquipmentDatabase.ItemList.RemoveAll(equipment => equipment == null);
-            foreach (D_Eq_StatusData equipmentData in possessedEquipmentDatabase.ItemList)
+            // 装備は武器、防具の順に分け、各種類をレア度順で表示する。
+            var possessedEquipment = possessedEquipmentDatabase.ItemList
+                .OrderBy(equipment => equipment.SeeWeapon_Or_Armor)
+                .ThenBy(equipment => equipment.SeeRarity);
+
+            foreach (D_Eq_StatusData equipmentData in possessedEquipment)
             {
                 ItemUI itemUI = CreateEquipmentUI(equipmentData, possessionsOrMerchandiseField, null);
                 if (itemUI == null)

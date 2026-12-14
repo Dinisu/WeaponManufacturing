@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Test item
   m_EditorClassIdentifier: 
   name: Test item
-  id: 0
+  id: 157
   ItemDescription: "\u30C6\u30B9\u30C8\u30A2\u30A4\u30C6\u30E0"
   EfficacyItemDescription: '
 

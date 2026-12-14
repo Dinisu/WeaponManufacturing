@@ -134,13 +134,13 @@ Baseは輪郭と塊、Materialは成分や色面、Shadowは影、Highlightは�
 | 119・[AzureOrichalcum.asset](../../Databases/Dbs_Item/Db_Item/D_Item/AzureOrichalcum.asset) | 千年樹の心材・Epic | 千年を越える古木の中心部から採れる、強靭な木材。 | 角のある厚い割り材。扇状の年輪と赤褐色の芯を木口から長手へつなぐ。[千年樹の心材.aseprite](千年樹の心材.aseprite) |
 | 120・[ElderDragonHeart.asset](../../Databases/Dbs_Item/Db_Item/D_Item/ElderDragonHeart.asset) | マタンゴの王胞子核・Epic | 森のボス、マタンゴに由来する強力な胞子核。 | 菌質の層が重なり、露出した内側に橙色の胞子が集まる。[マタンゴの王胞子核.aseprite](マタンゴの王胞子核.aseprite) |
 | 121・[DivineStarIron.asset](../../Databases/Dbs_Item/Db_Item/D_Item/DivineStarIron.asset) | 世界樹の原初核・Legendary | 森の伝承に語られる世界樹。その始まりの力を宿す核。 | 枝分かれする根が明るい種を包む。根・種・外形に始まりの意匠を集約する。[世界樹の原初核.aseprite](世界樹の原初核.aseprite) |
-| 0・[Crystal.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal.asset) | クリスタル・Common | 粗い魔力を帯びた小さな結晶。エンチャント素材として使われる。 | 小さな粗い結晶群。[クリスタル.aseprite](クリスタル.aseprite) |
-| 0・[Crystal_Attack.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Attack.asset) | 攻撃クリスタル・Common | エンチャント時に攻撃系スキルが選ばれやすくなる素材。 | 縦長の尖った主稜。[攻撃クリスタル.aseprite](攻撃クリスタル.aseprite) |
-| 0・[Crystal_Critical.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Critical.asset) | 会心クリスタル・Common | エンチャント時に会心系スキルが選ばれやすくなる素材。 | 角が張るひし形の面。[会心クリスタル.aseprite](会心クリスタル.aseprite) |
-| 0・[Crystal_Defense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Defense.asset) | 防御クリスタル・Common | エンチャント時に防御系スキルが選ばれやすくなる素材。 | 低く幅のある面。[防御クリスタル.aseprite](防御クリスタル.aseprite) |
-| 0・[Crystal_Magic.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Magic.asset) | 魔力クリスタル・Common | エンチャント時に魔力系スキルが選ばれやすくなる素材。 | 高さと向きの異なる二つの結晶面。[魔力クリスタル.aseprite](魔力クリスタル.aseprite) |
-| 0・[Crystal_MagicDefense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_MagicDefense.asset) | 魔法防御クリスタル・Common | エンチャント時に魔法防御系スキルが選ばれやすくなる素材。 | 広く分かれた稜と暗い接合部。[魔法防御クリスタル.aseprite](魔法防御クリスタル.aseprite) |
-| 0・[Crystal_Speed.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Speed.asset) | 速度クリスタル・Common | エンチャント時に速度系スキルが選ばれやすくなる素材。 | 一方向に伸びる細長い稜。[速度クリスタル.aseprite](速度クリスタル.aseprite) |
+| 150・[Crystal.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal.asset) | クリスタル・Common | 粗い魔力を帯びた小さな結晶。エンチャント素材として使われる。 | 小さな粗い結晶群。[クリスタル.aseprite](クリスタル.aseprite) |
+| 151・[Crystal_Attack.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Attack.asset) | 攻撃クリスタル・Common | エンチャント時に攻撃系スキルが選ばれやすくなる素材。 | 縦長の尖った主稜。[攻撃クリスタル.aseprite](攻撃クリスタル.aseprite) |
+| 156・[Crystal_Critical.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Critical.asset) | 会心クリスタル・Common | エンチャント時に会心系スキルが選ばれやすくなる素材。 | 角が張るひし形の面。[会心クリスタル.aseprite](会心クリスタル.aseprite) |
+| 153・[Crystal_Defense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Defense.asset) | 防御クリスタル・Common | エンチャント時に防御系スキルが選ばれやすくなる素材。 | 低く幅のある面。[防御クリスタル.aseprite](防御クリスタル.aseprite) |
+| 152・[Crystal_Magic.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Magic.asset) | 魔力クリスタル・Common | エンチャント時に魔力系スキルが選ばれやすくなる素材。 | 高さと向きの異なる二つの結晶面。[魔力クリスタル.aseprite](魔力クリスタル.aseprite) |
+| 154・[Crystal_MagicDefense.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_MagicDefense.asset) | 魔法防御クリスタル・Common | エンチャント時に魔法防御系スキルが選ばれやすくなる素材。 | 広く分かれた稜と暗い接合部。[魔法防御クリスタル.aseprite](魔法防御クリスタル.aseprite) |
+| 155・[Crystal_Speed.asset](../../Databases/Dbs_Item/Db_Item/D_Item/Crystal_Speed.asset) | 速度クリスタル・Common | エンチャント時に速度系スキルが選ばれやすくなる素材。 | 一方向に伸びる細長い稜。[速度クリスタル.aseprite](速度クリスタル.aseprite) |
 
 ### 全28点の検証記録
 

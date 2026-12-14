@@ -2,6 +2,7 @@ using App.BaseSystem.DataStores.ScriptableObjects.Status;
 using NUnit.Framework.Interfaces;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using static UnityEditor.Progress;
@@ -290,13 +291,17 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     private void GenerateMaterialItemUI(BackgroundData data, D_It_StatusData.Kinds kinds = D_It_StatusData.Kinds.Material)
     {
-        foreach (var itemData in db_PlayerItem.ItemList)
+        if (db_PlayerItem?.ItemList == null)
+            return;
+
+        // 画面で扱う素材を、レア度とIDの順に生成する。
+        var materials = db_PlayerItem.ItemList
+            .Where(item => item != null && item.Number > 0 && item.SeeKinds == kinds)
+            .OrderBy(item => item.SeeRarity)
+            .ThenBy(item => item.Id);
+
+        foreach (var itemData in materials)
         {
-            if (itemData.Number <= 0)
-                continue;
-            //アイテムが素材でなければ表示しない
-            if (itemData.SeeKinds != kinds)
-                continue;
 
             //data_UIプレハブを生成して、displayFieldsの子オブジェクトとして配置する
             GameObject uiObj = Instantiate(data_UI, data.displayFields);
@@ -327,7 +332,11 @@ public class MenuManager : MonoBehaviour
     /// </summary>
     private void GenerateEquipmentUI(BackgroundData data)
     {
+        if (db_PossessedEq?.ItemList == null)
+            return;
+
         db_PossessedEq.ItemList.RemoveAll(item => item == null);
+        var equipmentUIs = new List<(D_Eq_StatusData Equipment, GameObject UI)>();
 
         foreach (var eqData in db_PossessedEq.ItemList)
         {
@@ -351,11 +360,19 @@ public class MenuManager : MonoBehaviour
             }, data.type == BackgroundType.Enchantment ? enchantmentManager : null);
 
             data.itemList.Add(uiObj);
+            equipmentUIs.Add((eqData, uiObj));
 
             if (data.type == BackgroundType.Warehouse && db_EquippedWeapon != null && db_EquippedWeapon.ItemList.Contains(eqData))
             {
                 warehouseManager.CreateEquippedSlotUI(eqData, uiObj);
             }
         }
+
+        // 装備スロットを従来の順番で復元した後、所持品一覧の装備だけを並べ替える。
+        var orderedEquipmentUIs = equipmentUIs
+            .OrderBy(entry => entry.Equipment.SeeWeapon_Or_Armor)
+            .ThenBy(entry => entry.Equipment.SeeRarity);
+        foreach (var entry in orderedEquipmentUIs)
+            entry.UI.transform.SetAsLastSibling();
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Crystal_Defense
   m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_It_StatusData
   name: "\u9632\u5FA1\u30AF\u30EA\u30B9\u30BF\u30EB"
-  id: 0
+  id: 153
   ItemDescription: "\u30A8\u30F3\u30C1\u30E3\u30F3\u30C8\u6642\u306B\u9632\u5FA1\u7CFB\u30B9\u30AD\u30EB\u304C\u9078\u3070\u308C\u3084\u3059\u304F\u306A\u308B\u7D20\u6750\u3002"
   EfficacyItemDescription: "\u30A8\u30F3\u30C1\u30E3\u30F3\u30C8\u6642\u306B\u9632\u5FA1\u7CFB\u30B9\u30AD\u30EB\u304C\u9078\u3070\u308C\u3084\u3059\u304F\u306A\u308B\u7D20\u6750\u3002"
   rarity: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
   criticalRate: 0
   duration: 0
   number: 88
-  price: 0
+  price: 30
   DataIcon: {fileID: -354074376565170812, guid: 7b07839a9a396bb4c8a819a96723f095, type: 3}
   Effect: {fileID: 0}
   SoundEffects: {fileID: 0}

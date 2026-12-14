@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Crystal
   m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_It_StatusData
   name: "\u30AF\u30EA\u30B9\u30BF\u30EB"
-  id: 0
+  id: 150
   ItemDescription: "\u7C97\u3044\u9B54\u529B\u3092\u5E2F\u3073\u305F\u5C0F\u3055\u306A\u7D50\u6676\u3002\u30A8\u30F3\u30C1\u30E3\u30F3\u30C8\u7D20\u6750\u3068\u3057\u3066\u4F7F\u308F\u308C\u308B\u3002"
   EfficacyItemDescription: "\u52B9\u679C\uFF1ACommon\u306E\u7D20\u6750\u3002\u30A8\u30F3\u30C1\u30E3\u30F3\u30C8\u6642\u306E\u30D0\u30D5\u304C\u30E9\u30F3\u30C0\u30E0\u306B\u9078\u3070\u308C\u308B\u3002"
   rarity: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
   criticalRate: 0
   duration: 0
   number: 88
-  price: 0
+  price: 20
   DataIcon: {fileID: 9173977995526542543, guid: f14fec6168dd1d84db35d471daee6136, type: 3}
   Effect: {fileID: 0}
   SoundEffects: {fileID: 0}
