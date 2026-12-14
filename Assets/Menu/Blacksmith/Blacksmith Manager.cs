@@ -48,6 +48,7 @@ public class BlacksmithManager : MonoBehaviour
 
             // 所持数を減らす
             itemData.Number--;
+            GameManager.Instance?.Saves?.Reserve(itemData);
 
             // 一覧UIの個数を更新
             itemUI.SetNumber(itemData.Number);
@@ -68,6 +69,7 @@ public class BlacksmithManager : MonoBehaviour
 
             // 所持数を減らす
             itemData.Number--;
+            GameManager.Instance?.Saves?.Reserve(itemData);
 
             // 一覧UIの個数を更新
             itemUI.SetNumber(itemData.Number);
@@ -85,6 +87,9 @@ public class BlacksmithManager : MonoBehaviour
     {
         // 所持数を戻す
         itemData.Number++;
+        GameManager.Instance?.Saves?.ReleaseReservation(itemData);
+        if (Material1 == materialObj) Material1 = null;
+        if (Material2 == materialObj) Material2 = null;
 
         // 一覧UIの個数を更新
         sourceItemUI.SetNumber(itemData.Number);
@@ -92,7 +97,8 @@ public class BlacksmithManager : MonoBehaviour
         Destroy(materialObj);
     }
 
-    public IEnumerator AfterForging()
+    // 完成時に素材を確定し、結果表示中に画面を切り替えても返却されないようにする。
+    public void CommitForging()
     {
         ItemUI itemUI1 = Material1.GetComponent<ItemUI>();
         ItemUI itemUI2 = Material2.GetComponent<ItemUI>();
@@ -100,8 +106,16 @@ public class BlacksmithManager : MonoBehaviour
         itemUI1.SetNumber(itemUI1.ItemData.Number);
         itemUI2.SetNumber(itemUI2.ItemData.Number);
 
+        GameManager.Instance?.Saves?.ReleaseReservation(itemUI1.ItemData);
+        GameManager.Instance?.Saves?.ReleaseReservation(itemUI2.ItemData);
         Destroy(Material1);
         Destroy(Material2);
+        Material1 = null;
+        Material2 = null;
+    }
+
+    public IEnumerator AfterForging()
+    {
 
         SelectObj1.SetActive(true);
         SelectObj2.SetActive(true);

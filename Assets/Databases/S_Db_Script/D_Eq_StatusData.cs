@@ -169,6 +169,63 @@ namespace App.BaseSystem.DataStores.ScriptableObjects.Status
         public GameObject Character;
         public GameObject B_Icon;
         // エンチャント解除時に元の値へ戻せるよう、武器作成時の能力値を一度だけ保存する。
+        // 現在値とエンチャントを外す際に使う元の値を保存する。
+        [System.Serializable]
+        public sealed class SaveStats
+        {
+            public bool HasOriginalStats;
+            public int MaxHp, OriginalMaxHp;
+            public int Hp, OriginalHp;
+            public int MaxMp, OriginalMaxMp;
+            public int Mp, OriginalMp;
+            public int Attack, OriginalAttack;
+            public int Magic, OriginalMagic;
+            public int Defense, OriginalDefense;
+            public int MagicDefense, OriginalMagicDefense;
+            public int Speed, OriginalSpeed;
+            public float CriticalRate, OriginalCriticalRate;
+        }
+
+        public SaveStats CaptureSaveStats() => new SaveStats
+        {
+            HasOriginalStats = hasOriginalStats,
+            MaxHp = MaxHp, OriginalMaxHp = originalMaxHp,
+            Hp = Hp, OriginalHp = originalHp,
+            MaxMp = MaxMp, OriginalMaxMp = originalMaxMp,
+            Mp = Mp, OriginalMp = originalMp,
+            Attack = Attack, OriginalAttack = originalAttack,
+            Magic = Magic, OriginalMagic = originalMagic,
+            Defense = Defense, OriginalDefense = originalDefense,
+            MagicDefense = MagicDefense, OriginalMagicDefense = originalMagicDefense,
+            Speed = Speed, OriginalSpeed = originalSpeed,
+            CriticalRate = CriticalRate, OriginalCriticalRate = originalCriticalRate,
+        };
+
+        public void RestoreSaveStats(SaveStats stats)
+        {
+            hasOriginalStats = stats.HasOriginalStats;
+            MaxHp = stats.MaxHp;
+            originalMaxHp = stats.OriginalMaxHp;
+            Hp = stats.Hp;
+            originalHp = stats.OriginalHp;
+            MaxMp = stats.MaxMp;
+            originalMaxMp = stats.OriginalMaxMp;
+            Mp = stats.Mp;
+            originalMp = stats.OriginalMp;
+            Attack = stats.Attack;
+            originalAttack = stats.OriginalAttack;
+            Magic = stats.Magic;
+            originalMagic = stats.OriginalMagic;
+            Defense = stats.Defense;
+            originalDefense = stats.OriginalDefense;
+            MagicDefense = stats.MagicDefense;
+            originalMagicDefense = stats.OriginalMagicDefense;
+            Speed = stats.Speed;
+            originalSpeed = stats.OriginalSpeed;
+            CriticalRate = stats.CriticalRate;
+            originalCriticalRate = stats.OriginalCriticalRate;
+        }
+
         [SerializeField, HideInInspector] private bool hasOriginalStats;
         [SerializeField, HideInInspector] private int originalMaxHp;
         [SerializeField, HideInInspector] private int originalHp;

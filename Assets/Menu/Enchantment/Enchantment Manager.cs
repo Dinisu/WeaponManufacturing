@@ -94,6 +94,7 @@ public class EnchantmentManager : MonoBehaviour
             sourceMaterialUIs[i] = sourceItemUI;
 
             materialData.Number--;
+            GameManager.Instance?.Saves?.Reserve(materialData);
             sourceItemUI.SetNumber(materialData.Number);
 
             int slotIndex = i;
@@ -129,6 +130,7 @@ public class EnchantmentManager : MonoBehaviour
         if (materialData != null)
         {
             materialData.Number++;
+            GameManager.Instance?.Saves?.ReleaseReservation(materialData);
             if (sourceMaterialUIs[slotIndex] != null)
             {
                 sourceMaterialUIs[slotIndex].SetNumber(materialData.Number);
@@ -209,6 +211,7 @@ public class EnchantmentManager : MonoBehaviour
 
         ShowResultMessage($"{skillData.Name}を付与しました。");
         ConsumeSelection();
+        GameManager.Instance?.Saves?.MarkDirty();
     }
 
     /// <summary>武器ではDefense素材の寄与を許可されたバフ種類へ振り替える。</summary>
@@ -286,6 +289,7 @@ public class EnchantmentManager : MonoBehaviour
 
         for (int i = 0; i < selectedMaterials.Length; i++)
         {
+            GameManager.Instance?.Saves?.ReleaseReservation(selectedMaterialData[i]);
             if (selectedMaterials[i] != null) Destroy(selectedMaterials[i]);
             selectedMaterials[i] = null;
             selectedMaterialData[i] = null;

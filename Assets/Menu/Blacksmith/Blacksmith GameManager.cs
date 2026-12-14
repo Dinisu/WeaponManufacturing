@@ -153,7 +153,20 @@ public class BlacksmithGameManager : MonoBehaviour
         isPlaying = false;
         canJudge = false;
 
+        // 鍛冶中に選択が取り消された場合は、素材消費と武器作成を確定しない。
+        if (blacksmithManager.Material1 == null || blacksmithManager.Material2 == null ||
+            blacksmithManager.Material1.GetComponent<ItemUI>().ItemData != material1 ||
+            blacksmithManager.Material2.GetComponent<ItemUI>().ItemData != material2)
+        {
+            miniGameUI.SetActive(false);
+            SystemBanner.SetActive(true);
+            StartCoroutine(blacksmithManager.AfterForging());
+            yield break;
+        }
+
         D_Eq_StatusData weapon = CreateWeapon();
+        blacksmithManager.CommitForging();
+        GameManager.Instance?.Saves?.MarkDirty();
 
         finishedProductText.text = weapon.Name;
 

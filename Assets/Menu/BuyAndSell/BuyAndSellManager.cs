@@ -95,6 +95,7 @@ public class BuyAndSellManager : MonoBehaviour
                 if (trade.itemData != null)
                 {
                     trade.itemData.Number++;
+                    GameManager.Instance?.Saves?.ReleaseReservation(trade.itemData);
                     if (trade.sourceItemUI != null)
                         trade.sourceItemUI.SetNumber(trade.itemData.Number);
                 }
@@ -203,6 +204,7 @@ public class BuyAndSellManager : MonoBehaviour
         if (!AddSelectedTrade(itemData, null, sourceUI, sourceItemUI, itemData.Price, false))
             return;
         itemData.Number--;
+        GameManager.Instance?.Saves?.Reserve(itemData);
         sourceItemUI.SetNumber(itemData.Number);
     }
 
@@ -288,6 +290,7 @@ public class BuyAndSellManager : MonoBehaviour
             if (trade.itemData != null)
             {
                 trade.itemData.Number++;
+                GameManager.Instance?.Saves?.ReleaseReservation(trade.itemData);
                 if (trade.sourceItemUI != null)
                     trade.sourceItemUI.SetNumber(trade.itemData.Number);
             }
@@ -327,6 +330,7 @@ public class BuyAndSellManager : MonoBehaviour
             GameManager.Instance.PlayerMoney += total;
             foreach (SelectedTrade trade in selectedTrades)
             {
+                GameManager.Instance.Saves?.ReleaseReservation(trade.itemData);
                 if (trade.equipmentData != null && possessedEquipmentDatabase != null)
                     possessedEquipmentDatabase.ItemList.Remove(trade.equipmentData);
                 if (trade.equipmentData != null && equippedEquipmentDatabase != null)
@@ -343,6 +347,7 @@ public class BuyAndSellManager : MonoBehaviour
                 Destroy(trade.selectedUI);
         }
         selectedTrades.Clear();
+        GameManager.Instance.Saves?.MarkDirty();
         ClearSourceUIs();
         UpdateAmount();
         if (currentMode == TradeMode.Buy)

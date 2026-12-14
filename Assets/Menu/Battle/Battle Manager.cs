@@ -136,6 +136,7 @@ public class BattleManager : MonoBehaviour
             {
                 progressDistance = nextProgress;
             }
+            GameManager.Instance?.Saves?.RecordProgress(progressDistance);
             UpdateProgressText();
         }
 
@@ -775,7 +776,8 @@ public class BattleManager : MonoBehaviour
         foreach (var owned in db_PlayerItem.ItemList)
         {
             if (owned == null) continue;
-            if (owned == dropItem || owned.Id == dropItem.Id || owned.Name == dropItem.Name)
+            // 同じ ID を持つ別種のクリスタルを混同しない。
+            if (owned == dropItem || owned.name == dropItem.name)
             {
                 existingItem = owned;
                 break;
@@ -801,6 +803,7 @@ public class BattleManager : MonoBehaviour
             Debug.Log($"アイテムドロップ: {dropItem.Name} を新規入手 ({dropItem.Number}個)");
         }
 
+        GameManager.Instance?.Saves?.MarkDirty();
         ShowDropText(dropItem.Name);
         return true;
     }

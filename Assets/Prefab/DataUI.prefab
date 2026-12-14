@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bbf1e927c331e7d43b8376dfc60cf014, type: 3}
+  m_Sprite: {fileID: 8508969734000692623, guid: aa16b01c690dafa48bbad6e1d3cd9c3e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -430,3 +430,4 @@ MonoBehaviour:
   numberText: {fileID: 3581130414736343558}
   button: {fileID: 6620677947998261004}
   ItemData: {fileID: 0}
+  EquipmentData: {fileID: 0}

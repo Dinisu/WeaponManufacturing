@@ -3,6 +3,7 @@ using UnityEngine;
 using App.BaseSystem.DataStores.ScriptableObjects.Status;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
     //シングルトンの宣言
@@ -10,6 +11,8 @@ public class GameManager : MonoBehaviour
 
     [Header("所持金")]
     public int PlayerMoney;
+    public SaveManager Saves { get; private set; }
+    public int BestBattleProgress => Saves?.BestProgress ?? 0;
 
 
     [Header("プレイ時間")]
@@ -27,6 +30,9 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;//インスタンスを設定
+            Saves = new SaveManager(this);
+            Saves.Initialize();
+            SceneManager.sceneLoaded += InitializeSave;
             DontDestroyOnLoad(this.gameObject);//破棄されないようにする
         }
         else
@@ -45,8 +51,20 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // 起動時にDBが見つからなかった場合は、ゲームシーンの読み込み後に取得する。
+    private void InitializeSave(Scene scene, LoadSceneMode mode) => Saves?.Initialize();
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) Saves?.Flush();
+    }
+
+    private void OnApplicationQuit() => Saves?.Flush();
+    private void OnDestroy() => SceneManager.sceneLoaded -= InitializeSave;
+
     private void Update()
     {
         PlayTime += Time.deltaTime;
+        Saves?.Tick();
     }
 }

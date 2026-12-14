@@ -72,6 +72,7 @@ public class WarehouseManager : MonoBehaviour
 
         // DB に装備を追加
         db_EquippedWeapon.ItemList.Add(itemData);
+        GameManager.Instance?.Saves?.MarkDirty();
 
         int slotIndex = CreateEquippedSlotUI(itemData, uiObj);
         if (slotIndex >= 0)
@@ -175,7 +176,8 @@ public class WarehouseManager : MonoBehaviour
     {
         if (db_EquippedWeapon != null)
         {
-            db_EquippedWeapon.ItemList.Remove(itemData);
+            if (db_EquippedWeapon.ItemList.Remove(itemData))
+                GameManager.Instance?.Saves?.MarkDirty();
         }
 
         if (slotIndex >= 0 && slotIndex < equippedWeaponUIs.Length)
