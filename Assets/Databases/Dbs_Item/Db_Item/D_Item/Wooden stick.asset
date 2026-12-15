@@ -23,18 +23,18 @@ MonoBehaviour:
   Equipment:
     MaxHpup: 0
     MaxMpup: 0
-    Attackup: 0
+    Attackup: 2
     Magicup: 0
     Defenseup: 0
     MagicDefenseup: 0
-    Speedup: 0
+    Speedup: 2
     Criticalup: 0
   efficacy1: 0
   efficacy2: 0
   criticalRate: 0
   duration: 0
-  number: 7
-  price: 0
+  number: 8
+  price: 3
   DataIcon: {fileID: -4864194523559763994, guid: 4dbaf9a01ec61ae438692922a071d940, type: 3}
   Effect: {fileID: 0}
   SoundEffects: {fileID: 0}
