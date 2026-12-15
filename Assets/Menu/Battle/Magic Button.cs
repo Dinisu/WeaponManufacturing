@@ -76,7 +76,7 @@ public class MagicButton : MonoBehaviour
             return;
 
         // 魔法を生成できた場合だけクールダウンを開始する。
-        if (!battleManager.TryCastMagic(activationSpell))
+        if (!battleManager.TryCastMagic(activationSpell, isPowerful: true))
             return;
 
         recastDuration = activationSpell.Duration;

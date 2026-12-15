@@ -116,17 +116,20 @@ public class BlacksmithGameManager : MonoBehaviour
         {
             case JudgeResult.Success:
                 successCount++;
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.ForgeSuccess);
                 resultText.color = Color.yellow;
                 resultText.text = "成功！";
                 break;
 
             case JudgeResult.Great:
                 greatCount++;
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.ForgeGreat);
                 resultText.color = Color.red;
                 resultText.text = "大成功！";
                 break;
 
             default:
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.ForgeMiss);
                 missCount++; // 失敗はスコアの減点に反映する。
                 resultText.color = Color.white;
                 resultText.text = "失敗";
@@ -166,6 +169,7 @@ public class BlacksmithGameManager : MonoBehaviour
 
         D_Eq_StatusData weapon = CreateWeapon();
         blacksmithManager.CommitForging();
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.ForgeComplete);
         GameManager.Instance?.Saves?.MarkDirty();
 
         finishedProductText.text = weapon.Name;

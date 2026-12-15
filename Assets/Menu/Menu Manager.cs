@@ -73,6 +73,27 @@ public class MenuManager : MonoBehaviour
         public List<GameObject> itemList = new List<GameObject>(); //displayFieldsに表示しているアイテムリスト
     }
 
+    private void Start()
+    {
+        // 起動時にすでに表示されている画面にもBGMを設定する。
+        foreach (var data in backgrounds)
+        {
+            if (data.background != null && data.background.activeInHierarchy)
+            {
+                SetScreenAudio(data.type, false);
+                break;
+            }
+        }
+    }
+
+    private void SetScreenAudio(BackgroundType screen, bool playDecision)
+    {
+        var audio = GameManager.Instance?.Audio;
+        audio?.SetScreen(screen, battleManager?.CurrentBattleTrack ?? GameAudioManager.BattleTrack.Forest);
+        if (playDecision)
+            audio?.PlayEffect(GameAudioManager.Effect.Decision);
+    }
+
     /// <summary>
     /// 戦闘画面に移行
     /// </summary>
@@ -87,6 +108,7 @@ public class MenuManager : MonoBehaviour
                 data.background.SetActive(true);
 
                 UIGeneration(BackgroundType.Battle);
+                SetScreenAudio(BackgroundType.Battle, true);
             }
             else
             {
@@ -109,6 +131,7 @@ public class MenuManager : MonoBehaviour
                 data.background.SetActive(true);
 
                 UIGeneration(BackgroundType.Blacksmith);
+                SetScreenAudio(BackgroundType.Blacksmith, true);
             }
             else
             {
@@ -131,6 +154,7 @@ public class MenuManager : MonoBehaviour
                 data.background.SetActive(true);
 
                 UIGeneration(BackgroundType.Enchantment);
+                SetScreenAudio(BackgroundType.Enchantment, true);
             }
             else
             {
@@ -153,6 +177,7 @@ public class MenuManager : MonoBehaviour
                 data.background.SetActive(true);
                 buyAndSellManager?.Begin(buyAndSellDataUI, db_PlayerItem, db_Merchandise,
                     db_PossessedEq, db_EquippedWeapon);
+                SetScreenAudio(BackgroundType.BuyAndSell, true);
             }
             else
             {
@@ -173,6 +198,7 @@ public class MenuManager : MonoBehaviour
 
                 warehouseManager?.ClearEquippedSlots();
                 UIGeneration(BackgroundType.Warehouse);
+                SetScreenAudio(BackgroundType.Warehouse, true);
             }
             else
             {

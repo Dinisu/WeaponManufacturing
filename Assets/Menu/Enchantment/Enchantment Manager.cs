@@ -65,7 +65,12 @@ public class EnchantmentManager : MonoBehaviour
             return;
         }
 
-        selectedItemUI.Initialize(weaponData, null, null, null, CancelWeapon, this);
+        selectedItemUI.Initialize(weaponData, null, null, null, () =>
+        {
+            CancelWeapon();
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Cancel);
+        }, this);
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
     }
 
     /// <summary>
@@ -99,8 +104,13 @@ public class EnchantmentManager : MonoBehaviour
 
             int slotIndex = i;
             selectedItemUI.Initialize(materialData, null, null, sourceItemUI,
-                () => CancelMaterial(slotIndex), this);
+                () =>
+                {
+                    CancelMaterial(slotIndex);
+                    GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Cancel);
+                }, this);
             selectedItemUI.HideNumber();
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
             return;
         }
     }
@@ -162,13 +172,17 @@ public class EnchantmentManager : MonoBehaviour
         if (selectedWeaponData != null && selectedWeaponData.SkillList != null &&
             selectedWeaponData.SkillList.FindAll(skill => skill != null).Count >= 3)
         {
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
             ShowResultMessage("エンチャントは3つまでです。");
             return;
         }
 
         if (selectedWeaponData == null || selectedMaterials.Length != 3 ||
             selectedMaterialData.Length != 3 || System.Array.Exists(selectedMaterialData, data => data == null))
+        {
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
             return;
+        }
 
         if (enchantSkillDatabase == null)
         {
@@ -211,6 +225,7 @@ public class EnchantmentManager : MonoBehaviour
 
         ShowResultMessage($"{skillData.Name}を付与しました。");
         ConsumeSelection();
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Enchant);
         GameManager.Instance?.Saves?.MarkDirty();
     }
 

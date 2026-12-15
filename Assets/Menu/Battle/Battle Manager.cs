@@ -159,7 +159,7 @@ public class BattleManager : MonoBehaviour
         UpdateScrollStopState();
 
         // Spaceキーで通常魔法を発射
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (Keyboard.current?.spaceKey.wasPressedThisFrame == true)
         {
             CastMagic();
         }
@@ -479,6 +479,14 @@ public class BattleManager : MonoBehaviour
         return enemyObject;
     }
 
+    // 戦闘画面に戻る場合も、残っているボスに対応したBGMを選ぶ。
+    public GameAudioManager.BattleTrack CurrentBattleTrack =>
+        currentMilestoneEnemy == null || activeMilestoneProgress == 0
+            ? GameAudioManager.BattleTrack.Forest
+            : activeMilestoneProgress % 100 == 0
+                ? GameAudioManager.BattleTrack.Boss
+                : GameAudioManager.BattleTrack.MidBoss;
+
     /// <summary>
     /// 節目に到達した後、通常敵が残っていなければ中ボスまたはボスを出現させる
     /// </summary>
@@ -503,6 +511,7 @@ public class BattleManager : MonoBehaviour
 
         activeMilestoneProgress = pendingMilestoneProgress;
         pendingMilestoneProgress = 0;
+        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack);
     }
 
     /// <summary>
@@ -515,6 +524,7 @@ public class BattleManager : MonoBehaviour
 
         currentMilestoneEnemy = null;
         activeMilestoneProgress = 0;
+        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack);
     }
 
     /// <summary>
@@ -599,7 +609,7 @@ public class BattleManager : MonoBehaviour
     }
 
     /// <summary>指定された魔法データを使って魔法プレハブを生成する。</summary>
-    public bool TryCastMagic(D_Sk_StatusData spell)
+    public bool TryCastMagic(D_Sk_StatusData spell, bool isPowerful = false)
     {
         if (!isPlaying || magicPrefab == null || spell == null || magicSpawnPoint == null)
             return false;
@@ -617,6 +627,9 @@ public class BattleManager : MonoBehaviour
         }
 
         magicUI.ActivationSpell = spell;
+        magicUI.IsPowerful = isPowerful;
+        // スキルに固有の発射音が設定されていれば優先する。
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.MagicCast, spell.SoundEffects);
         return true;
     }
 
@@ -638,6 +651,7 @@ public class BattleManager : MonoBehaviour
         pendingMilestoneProgress = 0;
         activeMilestoneProgress = 0;
         currentMilestoneEnemy = null;
+        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack);
         UpdateProgressText();
 
         yield return new WaitForSeconds(1f);
@@ -805,6 +819,7 @@ public class BattleManager : MonoBehaviour
 
         GameManager.Instance?.Saves?.MarkDirty();
         ShowDropText(dropItem.Name);
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Drop);
         return true;
     }
 
@@ -833,7 +848,10 @@ public class BattleManager : MonoBehaviour
         if (runtimePlayer == null)
             return;
 
+        int previousHp = runtimePlayer.Hp;
         runtimePlayer.Hp = Mathf.Max(0, runtimePlayer.Hp - amount);
+        if (runtimePlayer.Hp < previousHp)
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.PlayerHit);
         statusData.Hp = runtimePlayer.Hp;
         UpdatePlayerHealthGauge(damagedObject);
 
@@ -870,7 +888,8 @@ public class BattleManager : MonoBehaviour
     }
 
     // 敵にダメージを与える。BattleUI から呼ばれる。
-    public void ApplyEnemyDamage(int amount, GameObject damagedObject = null)
+    public void ApplyEnemyDamage(int amount, GameObject damagedObject = null,
+        GameAudioManager.Effect? hitEffect = GameAudioManager.Effect.WeaponHit)
     {
         if (damagedObject == null)
             return;
@@ -879,7 +898,10 @@ public class BattleManager : MonoBehaviour
         if (enemyBehavior == null || enemyBehavior.EnemyData == null)
             return;
 
+        int previousHp = enemyBehavior.EnemyData.Hp;
         enemyBehavior.EnemyData.Hp = Mathf.Max(0, enemyBehavior.EnemyData.Hp - amount);
+        if (enemyBehavior.EnemyData.Hp < previousHp && hitEffect.HasValue)
+            GameManager.Instance?.Audio?.PlayEffect(hitEffect.Value);
 
         var popup = damagedObject.GetComponent<DamagePopup>();
         if (popup != null)

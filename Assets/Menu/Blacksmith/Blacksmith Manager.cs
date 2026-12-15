@@ -23,7 +23,13 @@ public class BlacksmithManager : MonoBehaviour
     /// </summary>
     public void StartForging()
     {
-        if (Material1 == null || Material2 == null) return;
+        if (Material1 == null || Material2 == null)
+        {
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
+            return;
+        }
+
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
 
         SelectObj1.SetActive(false);
         SelectObj2.SetActive(false);
@@ -57,7 +63,9 @@ public class BlacksmithManager : MonoBehaviour
             materialItemUI.Initialize(itemData, this, null, itemUI, () =>
             {
                 materialItemUI.MateriallItem(itemData, Material1);
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Cancel);
             });
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
             materialItemUI.HideNumber();   // © ŒÂ”‚ğ”ñ•\¦
         }
         else if (Material2 == null)
@@ -78,7 +86,9 @@ public class BlacksmithManager : MonoBehaviour
             materialItemUI.Initialize(itemData, this, null, itemUI, () =>
             {
                 materialItemUI.MateriallItem(itemData, Material2);
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Cancel);
             });
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
             materialItemUI.HideNumber();   // © ŒÂ”‚ğ”ñ•\¦
         }
         Debug.Log(itemData.Name);

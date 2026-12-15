@@ -59,6 +59,7 @@ public class WarehouseManager : MonoBehaviour
         // すでに装備済みなら追加しない
         if (db_EquippedWeapon.ItemList.Contains(itemData))
         {
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
             Debug.Log($"Already equipped: {itemData.Name}");
             return;
         }
@@ -66,6 +67,7 @@ public class WarehouseManager : MonoBehaviour
         // 装備スロットは最大4つまで
         if (db_EquippedWeapon.ItemList.Count >= 4)
         {
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
             Debug.Log("Equipped weapon slots are full.");
             return;
         }
@@ -77,6 +79,7 @@ public class WarehouseManager : MonoBehaviour
         int slotIndex = CreateEquippedSlotUI(itemData, uiObj);
         if (slotIndex >= 0)
         {
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Equip);
             Debug.Log($"Equipped {itemData.Name} in slot {slotIndex + 1}.");
         }
     }
@@ -177,7 +180,10 @@ public class WarehouseManager : MonoBehaviour
         if (db_EquippedWeapon != null)
         {
             if (db_EquippedWeapon.ItemList.Remove(itemData))
+            {
                 GameManager.Instance?.Saves?.MarkDirty();
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Cancel);
+            }
         }
 
         if (slotIndex >= 0 && slotIndex < equippedWeaponUIs.Length)

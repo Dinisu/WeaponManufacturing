@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public AudioClip decision;
     public AudioClip cancel;
     public AudioSource audioSource;
+    public GameAudioManager Audio { get; private set; }
 
     //初期化処理
     private void Awake()
@@ -38,6 +39,7 @@ public class GameManager : MonoBehaviour
         else
         {
             Destroy(this.gameObject);//nullでなければ削除
+            return;
         }
 
         // AudioSource の用意（Inspector未設定なら取得/追加）
@@ -49,6 +51,10 @@ public class GameManager : MonoBehaviour
                 audioSource = gameObject.AddComponent<AudioSource>();
             }
         }
+
+        // 永続マネージャーに音源とSE用AudioSourceを渡す。
+        Audio = GetComponent<GameAudioManager>();
+        Audio?.Initialize(audioSource, decision, cancel);
     }
 
     // 起動時にDBが見つからなかった場合は、ゲームシーンの読み込み後に取得する。

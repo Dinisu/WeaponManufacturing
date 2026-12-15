@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 1840865837395422115}
   - component: {fileID: 2991593747031294241}
   - component: {fileID: 6191407989232907246}
+  - component: {fileID: 2127215795601293415}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -57,9 +58,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerMoney: 0
   PlayTime: 0
-  decision: {fileID: 8300000, guid: 00916de6b0fbdfc429948b4384b4593b, type: 3}
-  cancel: {fileID: 8300000, guid: 7b86de90d2d7c42479c62f0f2e8073c1, type: 3}
-  audioSource: {fileID: 0}
+  decision: {fileID: 8300000, guid: cff5ad734d336884b84ae0ddb41d88f9, type: 3}
+  cancel: {fileID: 8300000, guid: 0cd7d7c9c2e7394438bc2ac1631fe621, type: 3}
+  audioSource: {fileID: 6191407989232907246}
 --- !u!114 &1979487674841337316
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,7 +203,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -287,3 +288,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2127215795601293415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3473860052968206383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c5255b46de34f2892ca4f133520ba14, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioManager
+  forest: {fileID: 8300000, guid: fdd68ddfdd39a434a975bbc1ee854c1a, type: 3}
+  midBoss: {fileID: 8300000, guid: 5b15d1de70af1bb46b5168e9efb7fe10, type: 3}
+  boss: {fileID: 8300000, guid: 7688483269d6115418740058f5333d3f, type: 3}
+  blacksmith: {fileID: 8300000, guid: 7e2b19014ebf4c0439322051d2fb5644, type: 3}
+  enchantment: {fileID: 8300000, guid: 49757a0c8cf38b745a4a545e84124dc9, type: 3}
+  town: {fileID: 8300000, guid: 9e8b36f06be8b104590a8d47f0c4e881, type: 3}
+  invalid: {fileID: 8300000, guid: 4dfa6c96b4be01e45843414fc69051c3, type: 3}
+  equip: {fileID: 8300000, guid: abd8aaf9fb1347449a6d847f47bad23b, type: 3}
+  weaponHit: {fileID: 8300000, guid: 925f12062f853ea4aa87df151999bf6f, type: 3}
+  playerHit: {fileID: 8300000, guid: 9e1f793de5d5b2542a467ee7a1365861, type: 3}
+  magicCast: {fileID: 8300000, guid: 12d65891ec587e640959053efd3ef447, type: 3}
+  magicHit: {fileID: 8300000, guid: b8043da795150dd46a238ca8af2e30a3, type: 3}
+  drop: {fileID: 8300000, guid: 61a0a70eddce47241a82f9b628d30719, type: 3}
+  trade: {fileID: 8300000, guid: fc697215936147f49affe05e173432a2, type: 3}
+  forgeSuccess: {fileID: 8300000, guid: 19bf53ce7dbbec448a55ad599e7b55cb, type: 3}
+  forgeGreat: {fileID: 8300000, guid: e7ef0374acb57f64dbf08496fd07b1e8, type: 3}
+  forgeMiss: {fileID: 8300000, guid: f7a16ce8bb65c154693440c023a55fdd, type: 3}
+  forgeComplete: {fileID: 8300000, guid: eb537a82bfd163b4ea2d12ead68042ef, type: 3}
+  enchant: {fileID: 8300000, guid: fe45d8f317b08f54080fda43e8b50190, type: 3}
+  bgmVolume: 0.35
+  fadeSeconds: 0.5
+  seVolume: 0.65

@@ -189,6 +189,8 @@ public class BuyAndSellManager : MonoBehaviour
         // 購入・売却の一覧を作り替える前に現在の詳細を閉じる。
         detailsPanelManager?.HideDetails();
         ClearSourceUIs();
+        if (currentMode == TradeMode.None)
+            GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
         currentMode = mode;
         if (selectionPanel != null) selectionPanel.gameObject.SetActive(false);
         if (buySellField != null) buySellField.gameObject.SetActive(true);
@@ -264,6 +266,7 @@ public class BuyAndSellManager : MonoBehaviour
         }
 
         selectedTrades.Add(trade);
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Decision);
         UpdateAmount();
         // 追加した売買候補が見えるよう、候補一覧の末尾へ移動する。
         StartCoroutine(SetScrollPositionNextFrame(somethingToBuyOrSellField, true));
@@ -296,6 +299,7 @@ public class BuyAndSellManager : MonoBehaviour
     {
         if (!selectedTrades.Remove(trade))
             return;
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Cancel);
         if (!trade.isPurchase)
         {
             if (trade.itemData != null)
@@ -323,7 +327,10 @@ public class BuyAndSellManager : MonoBehaviour
         if (currentMode == TradeMode.Buy)
         {
             if (possessedItemDatabase == null || GameManager.Instance.PlayerMoney < total)
+            {
+                GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
                 return;
+            }
             GameManager.Instance.PlayerMoney -= total;
             foreach (SelectedTrade trade in selectedTrades)
             {
@@ -359,6 +366,7 @@ public class BuyAndSellManager : MonoBehaviour
         }
         selectedTrades.Clear();
         GameManager.Instance.Saves?.MarkDirty();
+        GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Trade);
         ClearSourceUIs();
         UpdateAmount();
         if (currentMode == TradeMode.Buy)

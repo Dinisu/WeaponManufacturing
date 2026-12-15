@@ -13,6 +13,9 @@ public class MagicUI : MonoBehaviour
     private readonly Vector3[] worldCorners = new Vector3[4]; // UI画面外判定に使うRectTransformの四隅。
 
     /// <summary>接触判定とダメージ処理に使う参照を取得する。</summary>
+    // 専用ボタンから放った魔法に着弾音を付ける。
+    public bool IsPowerful { get; set; }
+
     private void Awake()
     {
         battleManager = FindAnyObjectByType<BattleManager>();
@@ -134,7 +137,8 @@ public class MagicUI : MonoBehaviour
         {
             int damage = Mathf.RoundToInt(
                 battleManager.GetTotalMagicPower() * ActivationSpell.Efficacy1);
-            battleManager.ApplyEnemyDamage(damage, enemy.gameObject);
+            battleManager.ApplyEnemyDamage(damage, enemy.gameObject,
+                IsPowerful ? GameAudioManager.Effect.MagicHit : (GameAudioManager.Effect?)null);
         }
 
         Destroy(gameObject);
