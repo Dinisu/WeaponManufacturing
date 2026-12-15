@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using static MenuManager;
 
 public class BlacksmithGameManager : MonoBehaviour
@@ -11,7 +12,10 @@ public class BlacksmithGameManager : MonoBehaviour
     [SerializeField] private GameObject SystemBanner;
     [SerializeField] private GameObject miniGameUI;
     [SerializeField] private TextMeshProUGUI resultText;
+    [SerializeField] private GameObject finishedProductCard;
     [SerializeField] private TextMeshProUGUI finishedProductText;
+    [SerializeField] private Image finishedProductIcon;
+    [SerializeField] private TextMeshProUGUI finishedProductRarity;
 
     [Header("各システム")]
     [SerializeField] private BlacksmithManager blacksmithManager;
@@ -21,6 +25,7 @@ public class BlacksmithGameManager : MonoBehaviour
 
     [Header("制限時間")]
     [SerializeField] private TextMeshProUGUI timeText;
+    [SerializeField] private Image timeFill;
     [SerializeField] private float forgingTime = 10f;
 
     [Header("判定後待機時間")]
@@ -29,6 +34,7 @@ public class BlacksmithGameManager : MonoBehaviour
     private bool canJudge;
 
     private float timer;
+    private int displayedTimeTenths = -1;
     private bool isPlaying;
 
     private D_It_StatusData material1;
@@ -62,6 +68,8 @@ public class BlacksmithGameManager : MonoBehaviour
         missCount = 0;
 
         timer = forgingTime;
+        displayedTimeTenths = -1;
+        UpdateTimeDisplay();
 
         isPlaying = true;
         canJudge = true;
@@ -69,7 +77,7 @@ public class BlacksmithGameManager : MonoBehaviour
         gaugeController.ResetPointer();
 
         resultText.text = "";
-        finishedProductText.text = "";
+        HideFinishedProduct();
 
         miniGameUI.SetActive(true);
         SystemBanner.SetActive(false);
@@ -83,13 +91,11 @@ public class BlacksmithGameManager : MonoBehaviour
         if (!isPlaying)
             return;
 
-        timer -= Time.deltaTime;
-
-        timeText.text = $"残り時間 : {timer:F1}";
+        timer = Mathf.Max(0f, timer - Time.deltaTime);
+        UpdateTimeDisplay();
 
         if (timer <= 0)
         {
-            timer = 0;
             StartCoroutine(FinishForging());
             return;
         }
@@ -172,7 +178,7 @@ public class BlacksmithGameManager : MonoBehaviour
         GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.ForgeComplete);
         GameManager.Instance?.Saves?.MarkDirty();
 
-        finishedProductText.text = weapon.Name;
+        ShowFinishedProduct(weapon);
 
         miniGameUI.SetActive(false);
 
@@ -182,8 +188,64 @@ public class BlacksmithGameManager : MonoBehaviour
         StartCoroutine(blacksmithManager.AfterForging());
 
         SystemBanner.SetActive(true);
-        finishedProductText.text = "";
+        HideFinishedProduct();
     }
+
+    // 秒数の桁を固定し、残り3秒から数字とバーを黄色にする。
+    private void UpdateTimeDisplay()
+    {
+        int tenths = Mathf.CeilToInt(Mathf.Max(0f, timer) * 10f);
+        bool isLow = tenths <= 30;
+        if (tenths != displayedTimeTenths)
+        {
+            string numberColor = isLow ? "#F5C45E" : "#FFF5E6";
+            timeText.text = $"残り <color={numberColor}><size=120%>{tenths / 10:00}.{tenths % 10}</size></color> 秒";
+            displayedTimeTenths = tenths;
+        }
+
+        if (timeFill != null)
+        {
+            float remaining = forgingTime > 0f ? Mathf.Clamp01(timer / forgingTime) : 0f;
+            timeFill.rectTransform.anchorMax = new Vector2(remaining, 1f);
+            timeFill.color = isLow ? new Color32(245, 196, 94, 255) : new Color32(163, 226, 220, 255);
+        }
+    }
+
+    // 完成した武器の画像、名前、レア度をカードに表示する。
+    private void ShowFinishedProduct(D_Eq_StatusData weapon)
+    {
+        finishedProductText.text = weapon.Name;
+        if (finishedProductIcon != null)
+        {
+            finishedProductIcon.sprite = weapon.DataIcon;
+            finishedProductIcon.enabled = weapon.DataIcon != null;
+        }
+        if (finishedProductRarity != null)
+        {
+            finishedProductRarity.text = weapon.SeeRarity.ToString();
+            // 倉庫と同じ品質色の系統を、暗い下地で読める明るさにする。
+            finishedProductRarity.color = weapon.SeeRarity switch
+            {
+                Rarity.Uncommon => new Color32(149, 230, 133, 255),
+                Rarity.Rare => new Color32(130, 189, 255, 255),
+                Rarity.Epic => new Color32(213, 163, 255, 255),
+                Rarity.Legendary => new Color32(255, 187, 97, 255),
+                _ => new Color32(255, 245, 230, 255)
+            };
+        }
+        if (finishedProductCard != null)
+            finishedProductCard.SetActive(true);
+    }
+
+    private void HideFinishedProduct()
+    {
+        if (finishedProductCard != null)
+            finishedProductCard.SetActive(false);
+        if (finishedProductText != null)
+            finishedProductText.text = string.Empty;
+    }
+
+    private void OnDisable() => HideFinishedProduct();
 
     /// <summary>
     /// スコアに応じた武器の称号

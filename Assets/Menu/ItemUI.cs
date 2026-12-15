@@ -14,6 +14,11 @@ public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     [SerializeField] private Image itemImage;
     [SerializeField] private Image rarityColor;
     [SerializeField] private TextMeshProUGUI numberText;
+    // 所持数を表示する帯。正方形のUIだけ、個数表示に合わせてアイコンの配置も変える。
+    [SerializeField] private GameObject numberBadge;
+    [SerializeField] private Vector2 iconSizeWithNumber;
+    [SerializeField] private Vector2 iconPositionWithNumber;
+    [SerializeField] private Vector2 iconSizeWithoutNumber = new Vector2(90f, 90f);
     [SerializeField] private Button button;
     private ItemUI sourceItemUI;
 
@@ -71,6 +76,7 @@ public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         ItemData = null;
         EquipmentData = itemData;
+        HideNumber();
 
         itemImage.type = Image.Type.Simple;
         itemImage.preserveAspect = true;
@@ -119,7 +125,11 @@ public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     /// </summary>
     public void SetNumber(int number)
     {
-        numberText.text = number.ToString();
+        if (numberText == null)
+            return;
+
+        numberText.text = $"×{number}";
+        SetNumberLayout(true);
     }
 
     /// <summary>
@@ -127,7 +137,23 @@ public class ItemUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     /// </summary>
     public void HideNumber()
     {
-        numberText.text = "";
+        if (numberText != null)
+            numberText.text = string.Empty;
+        SetNumberLayout(false);
+    }
+
+    private void SetNumberLayout(bool showNumber)
+    {
+        if (numberBadge != null)
+            numberBadge.SetActive(showNumber);
+
+        // 横長の売買UIでは、所持数の有無にかかわらずアイコンを同じ位置に置く。
+        if (itemImage == null || iconSizeWithNumber.x <= 0f || iconSizeWithNumber.y <= 0f)
+            return;
+
+        RectTransform iconRect = itemImage.rectTransform;
+        iconRect.sizeDelta = showNumber ? iconSizeWithNumber : iconSizeWithoutNumber;
+        iconRect.anchoredPosition = showNumber ? iconPositionWithNumber : Vector2.zero;
     }
 
     /// <summary>売買専用UIの名前と価格を表示し、必要に応じて個数表示を隠す。</summary>

@@ -21,7 +21,8 @@ public class EnchantmentManager : MonoBehaviour
     [SerializeField] private Transform[] selectedMaterialSlots = new Transform[3];
 
     [Header("エンチャント結果")]
-    // 成功メッセージ表示先はInspectorから割り当てる。
+    [SerializeField] private GameObject resultCard;
+    [SerializeField] private TextMeshProUGUI resultTitle;
     [SerializeField] private TextMeshProUGUI resultText;
     [SerializeField] private float resultDisplaySeconds = 3f;
 
@@ -34,6 +35,12 @@ public class EnchantmentManager : MonoBehaviour
     private Dss_Sk_StatusDataStores skillStores;
     private Db_Sk_StatusDataBase enchantSkillDatabase;
     private Coroutine resultMessageCoroutine;
+
+    private void OnDisable()
+    {
+        // 画面切り替えでタイマーが止まっても、結果を次の表示へ持ち越さない。
+        HideResultMessage();
+    }
 
     /// <summary>
     /// エンチャント対象の武器を1つ選択し、選択枠へ表示する。
@@ -173,7 +180,7 @@ public class EnchantmentManager : MonoBehaviour
             selectedWeaponData.SkillList.FindAll(skill => skill != null).Count >= 3)
         {
             GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Invalid);
-            ShowResultMessage("エンチャントは3つまでです。");
+            ShowResultMessage("付与できません", "エンチャントは3つまでです。");
             return;
         }
 
@@ -223,7 +230,7 @@ public class EnchantmentManager : MonoBehaviour
         selectedWeaponData.SkillList.Add(skillData);
         selectedWeaponData.RecalculateEnchantedStats();
 
-        ShowResultMessage($"{skillData.Name}を付与しました。");
+        ShowResultMessage("エンチャント成功", skillData.Name);
         ConsumeSelection();
         GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Enchant);
         GameManager.Instance?.Saves?.MarkDirty();
@@ -276,23 +283,44 @@ public class EnchantmentManager : MonoBehaviour
     }
 
     /// <summary>エンチャント完了メッセージを一定時間だけ表示する。</summary>
-    private void ShowResultMessage(string message)
+    private void ShowResultMessage(string title, string message)
     {
         if (resultText == null) return;
 
-        if (resultMessageCoroutine != null)
-            StopCoroutine(resultMessageCoroutine);
-        resultMessageCoroutine = StartCoroutine(ShowResultMessageCoroutine(message));
+        HideResultMessage();
+        resultMessageCoroutine = StartCoroutine(ShowResultMessageCoroutine(title, message));
     }
 
-    private IEnumerator ShowResultMessageCoroutine(string message)
+    private IEnumerator ShowResultMessageCoroutine(string title, string message)
     {
-        resultText.text = message;
-        resultText.gameObject.SetActive(true);
+        // 見出しと結果を分け、長いスキル名が読める幅を確保する。
+        if (resultTitle != null)
+            resultTitle.text = title;
+        resultText.text = resultTitle != null ? message : $"{title}\n{message}";
+        (resultCard != null ? resultCard : resultText.gameObject).SetActive(true);
         yield return new WaitForSeconds(resultDisplaySeconds);
-        resultText.text = string.Empty;
-        resultText.gameObject.SetActive(false);
         resultMessageCoroutine = null;
+        HideResultMessage();
+    }
+
+    /// <summary>結果の表示タイマーを解除し、テキストを消す。</summary>
+    private void HideResultMessage()
+    {
+        if (resultMessageCoroutine != null)
+        {
+            StopCoroutine(resultMessageCoroutine);
+            resultMessageCoroutine = null;
+        }
+
+        if (resultTitle != null)
+            resultTitle.text = string.Empty;
+        if (resultText != null)
+            resultText.text = string.Empty;
+
+        if (resultCard != null)
+            resultCard.SetActive(false);
+        else if (resultText != null)
+            resultText.gameObject.SetActive(false);
     }
 
     /// <summary>成功時に選択UIを片付け、選択済み素材を消費済みのまま確定する。</summary>
