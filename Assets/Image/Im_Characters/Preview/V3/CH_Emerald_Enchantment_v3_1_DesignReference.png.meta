@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: d59031d59c1867a40a66ebaaa7d14f36
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6736392946249460271
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_0
+  - first:
+      213: -2976100746934685775
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_1
+  - first:
+      213: -6054495772616564857
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_2
+  - first:
+      213: -3978723961552890826
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_3
+  - first:
+      213: -5554840235099718595
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_4
+  - first:
+      213: -4843960729568891377
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_5
+  - first:
+      213: 6135165451176885698
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_6
+  - first:
+      213: -338092365311527543
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_7
+  - first:
+      213: -1708401091958882375
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_8
+  - first:
+      213: -1637113755323725533
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_9
+  - first:
+      213: -8633536691763703
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_10
+  - first:
+      213: -467255698080404536
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_11
+  - first:
+      213: 5065292191772302211
+    second: CH_Emerald_Enchantment_v3_1_DesignReference_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_0
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 1682
+        width: 38
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d59a5b6e468382a0800000000000000
+      internalID: -6736392946249460271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_1
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 1699
+        width: 43
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfee238324c2b6d0800000000000000
+      internalID: -2976100746934685775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_2
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 1662
+        width: 136
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fd5134c2c1afba0800000000000000
+      internalID: -6054495772616564857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_3
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1692
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6341e4c13abb8c8c0800000000000000
+      internalID: -3978723961552890826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_4
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 1678
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c75daac3e39e2b0800000000000000
+      internalID: -5554840235099718595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 868
+        height: 1628
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0eaa10816bc6ccb0800000000000000
+      internalID: -4843960729568891377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_6
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1646
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cdb5abe87c742550800000000000000
+      internalID: 6135165451176885698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_7
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1648
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985b558f8cade4bf0800000000000000
+      internalID: -338092365311527543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_8
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 1609
+        width: 13
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bfb6e3224a8a48e0800000000000000
+      internalID: -1708401091958882375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_9
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 1629
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329060d96bdc749e0800000000000000
+      internalID: -1637113755323725533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_10
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1416
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906055818d351eff0800000000000000
+      internalID: -8633536691763703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_11
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1088
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cbe3a01b69f389f0800000000000000
+      internalID: -467255698080404536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CH_Emerald_Enchantment_v3_1_DesignReference_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 297
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38bd52e49688b4640800000000000000
+      internalID: 5065292191772302211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CH_Emerald_Enchantment_v3_1_DesignReference_0: -6736392946249460271
+      CH_Emerald_Enchantment_v3_1_DesignReference_1: -2976100746934685775
+      CH_Emerald_Enchantment_v3_1_DesignReference_10: -8633536691763703
+      CH_Emerald_Enchantment_v3_1_DesignReference_11: -467255698080404536
+      CH_Emerald_Enchantment_v3_1_DesignReference_12: 5065292191772302211
+      CH_Emerald_Enchantment_v3_1_DesignReference_2: -6054495772616564857
+      CH_Emerald_Enchantment_v3_1_DesignReference_3: -3978723961552890826
+      CH_Emerald_Enchantment_v3_1_DesignReference_4: -5554840235099718595
+      CH_Emerald_Enchantment_v3_1_DesignReference_5: -4843960729568891377
+      CH_Emerald_Enchantment_v3_1_DesignReference_6: 6135165451176885698
+      CH_Emerald_Enchantment_v3_1_DesignReference_7: -338092365311527543
+      CH_Emerald_Enchantment_v3_1_DesignReference_8: -1708401091958882375
+      CH_Emerald_Enchantment_v3_1_DesignReference_9: -1637113755323725533
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
