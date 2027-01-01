@@ -45,7 +45,7 @@ public class DetailsPanelManager : MonoBehaviour
         HidePanel(itemDetailsPanel);
 
         SetText(weaponDetailsPanel.transform, "WeaponName", weaponData.Name);
-        SetText(weaponDetailsPanel.transform, "Attribute", $"属性: {GetAttributeName(weaponData.SeeAttribute)}");
+        SetText(weaponDetailsPanel.transform, "Attribute", $"属性: {GetAttributeName(weaponData.SeeAttribute)}    {FormatQuality(weaponData.SeeQuality)}");
         SetText(weaponDetailsPanel.transform, "MaxHp", $"最大HP: {weaponData.MaxHp}");
         SetText(weaponDetailsPanel.transform, "MaxMp", $"最大MP: {weaponData.MaxMp}");
         SetText(weaponDetailsPanel.transform, "Attack", $"攻撃力: {weaponData.Attack}");
@@ -153,6 +153,24 @@ public class DetailsPanelManager : MonoBehaviour
             SetObjectActive(panel, nameField, skill != null);
             SetObjectActive(panel, descriptionField, skill != null);
         }
+    }
+
+    /// <summary>完成カードと詳細パネルで品質の名称と色を統一する。</summary>
+    public static string FormatQuality(D_Eq_StatusData.Quality quality)
+    {
+        string color = quality switch
+        {
+            D_Eq_StatusData.Quality.Normal => "#FFFFFF",
+            D_Eq_StatusData.Quality.Good => "#95E685",
+            D_Eq_StatusData.Quality.Skilled => "#82DFFF",
+            D_Eq_StatusData.Quality.Master => "#D5A3FF",
+            D_Eq_StatusData.Quality.Legendary => "#FFD166",
+            _ => "#C2C2C2"
+        };
+        // 称号の末尾の「の」「な」を除いて品質名にする。
+        string prefix = D_Eq_StatusData.GetWeaponPrefix(quality);
+        string label = prefix.Length > 0 ? prefix.Substring(0, prefix.Length - 1) : "不明";
+        return $"<color={color}>品質: {label}</color>";
     }
 
     /// <summary>属性enumをパネルに表示する日本語名へ変換する。</summary>

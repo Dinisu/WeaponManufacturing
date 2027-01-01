@@ -167,6 +167,36 @@ namespace App.BaseSystem.DataStores.ScriptableObjects.Status
         // 鍛冶で選んだ画像の保存用キー。
         public string ForgedIconKey { get; set; }
 
+        // 鍛冶の出来はレア度や命名後の表示名とは独立して保持する。
+        public enum Quality { None, Poor, Normal, Good, Skilled, Master, Legendary }
+        public Quality SeeQuality { get; set; } // 作成時の品質
+        public string OriginalName { get; set; } // 命名前の自動生成名
+        public int ForgingScore { get; set; } = -1; // 旧セーブなど点数が不明な場合は-1
+
+        /// <summary>従来の称号と同じ境界で品質を決める。</summary>
+        public static Quality GetForgingQuality(int score) => score switch
+        {
+            >= 60 => Quality.Legendary,
+            >= 50 => Quality.Master,
+            >= 35 => Quality.Skilled,
+            >= 20 => Quality.Good,
+            >= 10 => Quality.Normal,
+            >= 0 => Quality.Poor,
+            _ => Quality.None
+        };
+
+        /// <summary>自動命名と旧データの照合で共通の称号を使う。</summary>
+        public static string GetWeaponPrefix(Quality quality) => quality switch
+        {
+            Quality.Legendary => "伝説の",
+            Quality.Master => "名工の",
+            Quality.Skilled => "熟練の",
+            Quality.Good => "良質な",
+            Quality.Normal => "普通の",
+            Quality.Poor => "粗悪な",
+            _ => string.Empty
+        };
+
         [SerializeField, Header("外見")]
         public GameObject Character;
         public GameObject B_Icon;

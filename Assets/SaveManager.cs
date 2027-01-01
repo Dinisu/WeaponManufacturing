@@ -233,6 +233,9 @@ public sealed class SaveManager
             template = GetTemplateKey(weapon),
             id = weapon.Id,
             name = weapon.Name,
+            originalName = weapon.OriginalName,
+            quality = weapon.SeeQuality,
+            forgingScore = weapon.ForgingScore,
             description = weapon.ItemDescription,
             rarity = weapon.SeeRarity,
             kind = weapon.SeeWeapon_Or_Armor,
@@ -320,6 +323,27 @@ public sealed class SaveManager
             restoredTemplateKeys[weapon] = entry.template;
         weapon.Id = entry.id;
         weapon.Name = entry.name;
+        weapon.OriginalName = entry.originalName;
+        weapon.SeeQuality = entry.quality;
+        weapon.ForgingScore = entry.forgingScore;
+        if (string.IsNullOrEmpty(entry.originalName))
+        {
+            // 旧セーブには点数がない。称号と画像名が完全に一致する場合だけ品質を復元する。
+            weapon.ForgingScore = -1;
+            if (string.IsNullOrEmpty(entry.template) && !string.IsNullOrEmpty(entry.iconName))
+            {
+                foreach (D_Eq_StatusData.Quality quality in Enum.GetValues(typeof(D_Eq_StatusData.Quality)))
+                {
+                    if (quality == D_Eq_StatusData.Quality.None ||
+                        entry.name != D_Eq_StatusData.GetWeaponPrefix(quality) + entry.iconName)
+                        continue;
+
+                    weapon.SeeQuality = quality;
+                    weapon.OriginalName = entry.name;
+                    break;
+                }
+            }
+        }
         weapon.ItemDescription = entry.description;
         weapon.SeeRarity = entry.rarity;
         weapon.SeeWeapon_Or_Armor = entry.kind;
@@ -372,6 +396,10 @@ public sealed class SaveManager
     [Serializable]
     private sealed class WeaponEntry
     {
+        // 表示名を変更しても作成時の情報は維持する。
+        public string originalName;
+        public D_Eq_StatusData.Quality quality;
+        public int forgingScore;
         public string template, name, description, iconName, iconKey, accessory1, accessory2;
         public int id, price;
         public Rarity rarity;

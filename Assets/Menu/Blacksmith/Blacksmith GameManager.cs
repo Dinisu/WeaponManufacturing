@@ -17,6 +17,14 @@ public class BlacksmithGameManager : MonoBehaviour
     [SerializeField] private Image finishedProductIcon;
     [SerializeField] private TextMeshProUGUI finishedProductRarity;
 
+    [Header("武器の命名")]
+    [SerializeField] private GameObject resultButtons; // 完成時の操作ボタン
+    [SerializeField] private GameObject nameInputPanel; // 命名中の入力欄と操作ボタン
+    [SerializeField] private TMP_InputField weaponNameInput; // 新しい武器名
+    [SerializeField] private TextMeshProUGUI characterCount; // 入力文字数
+    [SerializeField, Min(1)] private int maxNameLength = 8; // 武器名の上限
+    private D_Eq_StatusData finishedWeapon; // 今回完成した武器
+
     [Header("各システム")]
     [SerializeField] private BlacksmithManager blacksmithManager;
     [SerializeField] private GaugeController gaugeController;
@@ -50,6 +58,9 @@ public class BlacksmithGameManager : MonoBehaviour
 
     private void Awake()
     {
+        weaponNameInput.characterLimit = Mathf.Max(1, maxNameLength);
+        weaponNameInput.onValueChanged.AddListener(UpdateNameCharacterCount);
+
         dss_Eq_StatusDataStores = FindAnyObjectByType<Dss_Eq_StatusDataStores>();
 
         // FindDatabaseWithName を使用して Player_Item データベースを取得
@@ -97,7 +108,7 @@ public class BlacksmithGameManager : MonoBehaviour
 
         if (timer <= 0)
         {
-            StartCoroutine(FinishForging());
+            FinishForging();
             return;
         }
 
@@ -151,6 +162,10 @@ public class BlacksmithGameManager : MonoBehaviour
 
         yield return new WaitForSeconds(resultDisplayTime);
 
+        // 完成後に最後の判定処理からゲージを再開しない。
+        if (!isPlaying)
+            yield break;
+
         resultText.color = Color.black;
         resultText.text = "";
 
@@ -164,7 +179,7 @@ public class BlacksmithGameManager : MonoBehaviour
     /// <summary>
     /// 鍛冶終了
     /// </summary>
-    private IEnumerator FinishForging()
+    private void FinishForging()
     {
         isPlaying = false;
         canJudge = false;
@@ -177,7 +192,7 @@ public class BlacksmithGameManager : MonoBehaviour
             miniGameUI.SetActive(false);
             SystemBanner.SetActive(true);
             StartCoroutine(blacksmithManager.AfterForging());
-            yield break;
+            return;
         }
 
         D_Eq_StatusData weapon = CreateWeapon();
@@ -188,14 +203,55 @@ public class BlacksmithGameManager : MonoBehaviour
         ShowFinishedProduct(weapon);
 
         miniGameUI.SetActive(false);
+    }
 
-        yield return new WaitForSeconds(3f);
+    // 入力欄を開くまでは自動生成した名前を表示する。
+    public void OpenWeaponNameInput()
+    {
+        if (finishedWeapon == null) return;
 
-        //選択中の素材を削除する
-        StartCoroutine(blacksmithManager.AfterForging());
+        resultButtons.SetActive(false);
+        nameInputPanel.SetActive(true);
+        UpdateNameCharacterCount(weaponNameInput.text);
+        weaponNameInput.Select();
+        weaponNameInput.ActivateInputField();
+    }
 
-        SystemBanner.SetActive(true);
+    // 文字数は入力欄の上限に合わせて表示する。
+    private void UpdateNameCharacterCount(string value)
+    {
+        characterCount.text = $"{value.Length} / {weaponNameInput.characterLimit}";
+    }
+
+    // 表示先で装飾タグや改行に解釈される文字を除き、空欄なら元の名前を残す。
+    public void ConfirmWeaponName()
+    {
+        if (finishedWeapon == null || !nameInputPanel.activeSelf) return;
+
+        string newName = weaponNameInput.text.Replace("<", "").Replace(">", "")
+            .Replace("\r", "").Replace("\n", "").Replace("\\", "").Trim();
+        if (newName.Length > 0 && newName != finishedWeapon.Name)
+        {
+            finishedWeapon.Name = newName;
+            GameManager.Instance?.Saves?.MarkDirty();
+        }
+        CloseFinishedProduct();
+    }
+
+    // 入力内容を破棄して自動生成名で確定する。
+    public void CancelWeaponName()
+    {
+        CloseFinishedProduct();
+    }
+
+    // 時間では閉じず、明示的な操作で一度だけ鍛冶画面へ戻す。
+    public void CloseFinishedProduct()
+    {
+        if (finishedWeapon == null) return;
+
         HideFinishedProduct();
+        SystemBanner.SetActive(true);
+        StartCoroutine(blacksmithManager.AfterForging());
     }
 
     // 秒数の桁を固定し、残り3秒から数字とバーを黄色にする。
@@ -221,6 +277,9 @@ public class BlacksmithGameManager : MonoBehaviour
     // 完成した武器の画像、名前、レア度をカードに表示する。
     private void ShowFinishedProduct(D_Eq_StatusData weapon)
     {
+        finishedWeapon = weapon;
+        resultButtons.SetActive(true);
+        nameInputPanel.SetActive(false);
         finishedProductText.text = weapon.Name;
         if (finishedProductIcon != null)
         {
@@ -229,7 +288,8 @@ public class BlacksmithGameManager : MonoBehaviour
         }
         if (finishedProductRarity != null)
         {
-            finishedProductRarity.text = weapon.SeeRarity.ToString();
+            // 完成カードのレア度の横に品質を表示する。
+            finishedProductRarity.text = $"{weapon.SeeRarity}  {DetailsPanelManager.FormatQuality(weapon.SeeQuality)}";
             // 倉庫と同じ品質色の系統を、暗い下地で読める明るさにする。
             finishedProductRarity.color = weapon.SeeRarity switch
             {
@@ -246,6 +306,9 @@ public class BlacksmithGameManager : MonoBehaviour
 
     private void HideFinishedProduct()
     {
+        finishedWeapon = null;
+        weaponNameInput.SetTextWithoutNotify(string.Empty);
+        nameInputPanel.SetActive(false);
         if (finishedProductCard != null)
             finishedProductCard.SetActive(false);
         if (finishedProductText != null)
@@ -253,29 +316,6 @@ public class BlacksmithGameManager : MonoBehaviour
     }
 
     private void OnDisable() => HideFinishedProduct();
-
-    /// <summary>
-    /// スコアに応じた武器の称号
-    /// </summary>
-    private string GetWeaponPrefix(int score)
-    {
-        if (score >= 60)
-            return "伝説の";
-
-        if (score >= 50)
-            return "名工の";
-
-        if (score >= 35)
-            return "熟練の";
-
-        if (score >= 20)
-            return "良質な";
-
-        if (score >= 10)
-            return "普通の";
-
-        return "粗悪な";
-    }
 
     /// <summary>
     /// 武器生成
@@ -289,7 +329,10 @@ public class BlacksmithGameManager : MonoBehaviour
         // 失敗を減点し、結果スコアは0未満にならないようにする。
         int score = Mathf.Max(0, successCount * 3 + greatCount * 5 - missCount * 2);
 
-        string prefix = GetWeaponPrefix(score);
+        // 命名しても鍛冶結果を確認できるように作成時点で記録する。
+        weapon.ForgingScore = score;
+        weapon.SeeQuality = D_Eq_StatusData.GetForgingQuality(score);
+        string prefix = D_Eq_StatusData.GetWeaponPrefix(weapon.SeeQuality);
 
         //ID設定
         weapon.Id = GetNewEquipmentID();
@@ -319,7 +362,8 @@ public class BlacksmithGameManager : MonoBehaviour
         weapon.DataIcon = WeaponIconCatalog.Select(weapon, statMultiplier, out string iconKey);
         weapon.ForgedIconKey = iconKey;
         string iconName = weapon.DataIcon != null ? weapon.DataIcon.name : "武器";
-        weapon.Name = $"{prefix}{iconName}";
+        weapon.OriginalName = $"{prefix}{iconName}";
+        weapon.Name = weapon.OriginalName;
 
         db_PossessedEq.ItemList.Add(weapon);
 
