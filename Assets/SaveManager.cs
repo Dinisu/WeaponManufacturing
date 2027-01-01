@@ -92,6 +92,15 @@ public sealed class SaveManager
             reserved[item] = count - 1;
     }
 
+    /// <summary>メイン画面を破棄する際、鍛冶・付与・売却の未確定分だけを所持数に戻す。</summary>
+    public void ReturnReservedItems()
+    {
+        foreach (var pair in reserved)
+            if (pair.Key != null)
+                pair.Key.Number += pair.Value;
+        reserved.Clear();
+    }
+
     public void RecordProgress(float progress)
     {
         int distance = Mathf.FloorToInt(progress);

@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     [Header("プレイ時間")]
     public float PlayTime = 0f;
+    private bool countPlayTime; // メインシーンの滞在時間だけを記録する。
 
     [Header("決定音、キャンセル")]
     public AudioClip decision;
@@ -38,6 +39,8 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            // 破棄されるまでの間、他のAwakeから重複側のDBを取得させない。
+            gameObject.SetActive(false);
             Destroy(this.gameObject);//nullでなければ削除
             return;
         }
@@ -58,7 +61,11 @@ public class GameManager : MonoBehaviour
     }
 
     // 起動時にDBが見つからなかった場合は、ゲームシーンの読み込み後に取得する。
-    private void InitializeSave(Scene scene, LoadSceneMode mode) => Saves?.Initialize();
+    private void InitializeSave(Scene scene, LoadSceneMode mode)
+    {
+        countPlayTime = scene.name == SceneTransition.MainScene;
+        Saves?.Initialize();
+    }
 
     private void OnApplicationPause(bool paused)
     {
@@ -70,7 +77,9 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        PlayTime += Time.deltaTime;
+        // タイトル滞在中も保存の完了確認は続ける。
+        if (countPlayTime)
+            PlayTime += Time.deltaTime;
         Saves?.Tick();
     }
 }

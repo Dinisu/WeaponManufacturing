@@ -37,7 +37,7 @@ public class GameAudioManager : MonoBehaviour
     private Coroutine saveRoutine;
     private bool volumesDirty;
     private float musicGainA, musicGainB;
-    private MenuManager.BackgroundType currentScreen;
+    private MenuManager.BackgroundType? currentScreen; // タイトルではメニューの選択なし
     private readonly Dictionary<Effect, float> nextEffectTime = new();
 
     public float BgmVolume => bgmVolume;
@@ -161,6 +161,13 @@ public class GameAudioManager : MonoBehaviour
         source.playOnAwake = false;
         source.loop = loop;
         source.spatialBlend = 0f;
+    }
+
+    /// <summary>タイトルでは街の曲を使用し、戦闘曲の更新を止める。</summary>
+    public void PlayTitleMusic()
+    {
+        currentScreen = null;
+        RequestMusic(town);
     }
 
     /// <summary>表示中の画面に対応する曲を選ぶ。売買と倉庫は同じ曲を共有する。</summary>
