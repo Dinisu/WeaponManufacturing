@@ -89,7 +89,9 @@ public class MenuManager : MonoBehaviour
     private void SetScreenAudio(BackgroundType screen, bool playDecision)
     {
         var audio = GameManager.Instance?.Audio;
-        audio?.SetScreen(screen, battleManager?.CurrentBattleTrack ?? GameAudioManager.BattleTrack.Forest);
+        // メニューから戦闘に戻る場合も、現在のステージとボスに対応する曲を復元する。
+        audio?.SetScreen(screen, battleManager?.CurrentBattleTrack ?? GameAudioManager.BattleTrack.Forest,
+            battleManager?.CurrentStageMusic);
         if (playDecision)
             audio?.PlayEffect(GameAudioManager.Effect.Decision);
     }

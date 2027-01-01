@@ -75,7 +75,8 @@ public class BattleUI : MonoBehaviour
 
     private void Update()
     {
-        if (WeaponUsed == null)
+        // ステージの暗転中は新たな攻撃と移動を止める。
+        if (WeaponUsed == null || (battleManager != null && battleManager.IsStageTransitioning))
             return;
 
         if (moveTween != null && moveTween.IsActive())
@@ -193,7 +194,7 @@ public class BattleUI : MonoBehaviour
 
     private void HitEnemy()
     {
-        if (!isAttacking || currentTarget == null)
+        if (!isAttacking || currentTarget == null || (battleManager != null && battleManager.IsStageTransitioning))
             return;
 
         isAttacking = false;

@@ -29,6 +29,13 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private Transform GenerationPosition3;
     [SerializeField] private Transform GenerationPosition4;
 
+    [Header("ステージ管理")]
+    [SerializeField] private bool enableStageTransition = false; // OFFでは従来の森を周回する
+    [SerializeField] private List<BattleStageData> stageList = new(); // 先頭は森、以降は進行順
+    [SerializeField] private BattleStageManager stageManager; // パネルと移行演出の管理
+    private BattleStageData CurrentStage => stageManager != null ? stageManager.Current : null;
+    public bool IsStageTransitioning => stageManager != null && stageManager.IsTransitioning;
+
     [Header("背景スクロール")]
     [SerializeField] private Transform[] backgroundPanels; // スクロールする背景パネル
     [SerializeField] private float backgroundScrollSpeed = 2f; // 背景スクロール速度
@@ -48,7 +55,6 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private float enemySpawnY = 0f; // 敵出現Y座標（Canvas ルートのローカル座標）
     [SerializeField] private RectTransform enemyCanvasRoot; // 敵を配置する Canvas 内の親
     [SerializeField] private List<D_Ch_StatusData> latePhaseEnemyList = new List<D_Ch_StatusData>(); // 進捗50～100の通常敵リスト
-                                                          //↓ステージを追加する際はリストにする
     [SerializeField] private D_Ch_StatusData midBossData; // 進捗50ごとに出現する中ボスデータ
     [SerializeField] private D_Ch_StatusData bossData; // 進捗100ごとに出現するボスデータ
 
@@ -85,6 +91,15 @@ public class BattleManager : MonoBehaviour
 
     private void Awake()
     {
+        // 発表用のOFF設定では、画像・出現データを含めて既存設定をそのまま使う。
+        if (enableStageTransition)
+        {
+            if (stageManager != null)
+                stageManager.Initialize(stageList, backgroundPanels, groundPanels);
+            else
+                Debug.LogWarning("ステージ管理が未設定のため、従来の森を使用します。", this);
+        }
+
         // DB ストアを検索して、各データベースを取得
         dss_It_StatusDataStores = FindAnyObjectByType<Dss_It_StatusDataStores>();
         dss_Eq_StatusDataStores = FindAnyObjectByType<Dss_Eq_StatusDataStores>();
@@ -123,6 +138,14 @@ public class BattleManager : MonoBehaviour
         if (!isPlaying || runtimePlayer == null)
             return;
 
+        // 演出中は進捗・敵生成・入力を止める。画面を再表示すると同じ位置から再開する。
+        if (IsStageTransitioning)
+        {
+            if (stageManager.TickTransition(Time.deltaTime))
+                UpdateBattleMusic();
+            return;
+        }
+
         // ボス戦中と節目の敵待機中は進捗を止め、通常時は背景と進捗を進める
         if (!stopScroll && pendingMilestoneProgress == 0 && activeMilestoneProgress == 0)
         {
@@ -152,7 +175,7 @@ public class BattleManager : MonoBehaviour
         else if (activeMilestoneProgress == 0)
         {
             spawnTimer += Time.deltaTime;
-            if (spawnTimer >= enemySpawnInterval)
+            if (spawnTimer >= (CurrentStage?.enemySpawnInterval ?? enemySpawnInterval))
             {
                 spawnTimer = 0f;
                 SpawnEnemy();
@@ -320,16 +343,18 @@ public class BattleManager : MonoBehaviour
         if (backgroundPanels == null || backgroundPanels.Length == 0)
             return;
 
+        float speed = CurrentStage?.backgroundScrollSpeed ?? backgroundScrollSpeed;
+        float width = CurrentStage?.backgroundLoopWidth ?? backgroundLoopWidth;
         foreach (var panel in backgroundPanels)
         {
             if (panel == null)
                 continue;
 
-            panel.position += Vector3.left * backgroundScrollSpeed * Time.deltaTime;
+            panel.position += Vector3.left * speed * Time.deltaTime;
 
-            if (panel.position.x < -backgroundLoopWidth)
+            if (panel.position.x < -width)
             {
-                panel.position += Vector3.right * backgroundLoopWidth * backgroundPanels.Length;
+                panel.position += Vector3.right * width * backgroundPanels.Length;
             }
         }
     }
@@ -342,16 +367,18 @@ public class BattleManager : MonoBehaviour
         if (groundPanels == null || groundPanels.Length == 0)
             return;
 
+        float speed = CurrentStage?.groundScrollSpeed ?? groundScrollSpeed;
+        float width = CurrentStage?.groundLoopWidth ?? groundLoopWidth;
         foreach (var panel in groundPanels)
         {
             if (panel == null)
                 continue;
 
-            panel.position += Vector3.left * groundScrollSpeed * Time.deltaTime;
+            panel.position += Vector3.left * speed * Time.deltaTime;
 
-            if (panel.position.x < -groundLoopWidth)
+            if (panel.position.x < -width)
             {
-                panel.position += Vector3.right * groundLoopWidth * groundPanels.Length;
+                panel.position += Vector3.right * width * groundPanels.Length;
             }
         }
     }
@@ -491,6 +518,19 @@ public class BattleManager : MonoBehaviour
                 ? GameAudioManager.BattleTrack.Boss
                 : GameAudioManager.BattleTrack.MidBoss;
 
+    // 未指定の曲はGameAudioManagerの既存の通常戦・中ボス・ボス曲に任せる。
+    public AudioClip CurrentStageMusic => CurrentBattleTrack switch
+    {
+        GameAudioManager.BattleTrack.MidBoss => CurrentStage?.midBossBGM,
+        GameAudioManager.BattleTrack.Boss => CurrentStage?.bossBGM,
+        _ => CurrentStage?.stageBGM
+    };
+
+    private void UpdateBattleMusic()
+    {
+        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack, CurrentStageMusic);
+    }
+
     /// <summary>
     /// 節目に到達した後、通常敵が残っていなければ中ボスまたはボスを出現させる
     /// </summary>
@@ -502,7 +542,9 @@ public class BattleManager : MonoBehaviour
                 return;
         }
 
-        D_Ch_StatusData milestoneEnemy = pendingMilestoneProgress % 100 == 0 ? bossData : midBossData;
+        D_Ch_StatusData milestoneEnemy = pendingMilestoneProgress % 100 == 0
+            ? CurrentStage?.bossData ?? bossData
+            : CurrentStage?.midBossData ?? midBossData;
         if (milestoneEnemy == null || milestoneEnemy.Character == null)
         {
             Debug.LogError($"[BattleManager] 進捗{pendingMilestoneProgress}のボスデータまたはCharacterが設定されていません。");
@@ -515,7 +557,7 @@ public class BattleManager : MonoBehaviour
 
         activeMilestoneProgress = pendingMilestoneProgress;
         pendingMilestoneProgress = 0;
-        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack);
+        UpdateBattleMusic();
     }
 
     /// <summary>
@@ -526,9 +568,26 @@ public class BattleManager : MonoBehaviour
         if (defeatedEnemy == null || defeatedEnemy.gameObject != currentMilestoneEnemy)
             return;
 
+        // 到達や画面外への退出では進めず、100mごとのボス撃破だけを受け付ける。
+        bool clearedStage = activeMilestoneProgress > 0 && activeMilestoneProgress % 100 == 0;
         currentMilestoneEnemy = null;
         activeMilestoneProgress = 0;
-        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack);
+        if (clearedStage && runtimePlayer.Hp > 0 && CurrentStage != null && stageManager.BeginTransition())
+        {
+            spawnTimer = 0f;
+            stopScroll = false;
+            // 撃破済みの敵に向かっていた魔法は次のステージへ持ち越さない。
+            if (magicSpawnPoint != null)
+            {
+                foreach (var spell in magicSpawnPoint.GetComponentsInChildren<MagicUI>(true))
+                {
+                    spell.gameObject.SetActive(false);
+                    Destroy(spell.gameObject);
+                }
+            }
+            return;
+        }
+        UpdateBattleMusic();
     }
 
     /// <summary>
@@ -536,11 +595,18 @@ public class BattleManager : MonoBehaviour
     /// </summary>
     private D_Ch_StatusData GetRandomEnemyData()
     {
+        bool useLatePhase = progressDistance % 100f >= 50f;
+        // 新ステージの敵は共通DBへ追加せず、現在のステージ内からだけ選ぶ。
+        if (CurrentStage != null)
+        {
+            var candidates = useLatePhase ? CurrentStage.latePhaseEnemyList : CurrentStage.earlyPhaseEnemyList;
+            return candidates[Random.Range(0, candidates.Count)];
+        }
+
         var databaseEnemyList = db_EnemyList?.ItemList;
         if (databaseEnemyList == null || databaseEnemyList.Count == 0)
             return null;
 
-        bool useLatePhase = progressDistance % 100f >= 50f;
         var enemyList = new List<D_Ch_StatusData>();
         foreach (var enemy in databaseEnemyList)
         {
@@ -640,7 +706,7 @@ public class BattleManager : MonoBehaviour
     /// <summary>指定された魔法データを使って魔法プレハブを生成する。</summary>
     public bool TryCastMagic(D_Sk_StatusData spell, bool isPowerful = false)
     {
-        if (!isPlaying || magicPrefab == null || spell == null || magicSpawnPoint == null)
+        if (!isPlaying || IsStageTransitioning || magicPrefab == null || spell == null || magicSpawnPoint == null)
             return false;
 
         var magicObject = Instantiate(
@@ -685,7 +751,8 @@ public class BattleManager : MonoBehaviour
         pendingMilestoneProgress = 0;
         activeMilestoneProgress = 0;
         currentMilestoneEnemy = null;
-        GameManager.Instance?.Audio?.UpdateBattleTrack(CurrentBattleTrack);
+        stageManager?.ResetToForest();
+        UpdateBattleMusic();
         UpdateProgressText();
 
         yield return new WaitForSeconds(1f);

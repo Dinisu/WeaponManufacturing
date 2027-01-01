@@ -171,12 +171,13 @@ public class GameAudioManager : MonoBehaviour
     }
 
     /// <summary>表示中の画面に対応する曲を選ぶ。売買と倉庫は同じ曲を共有する。</summary>
-    public void SetScreen(MenuManager.BackgroundType screen, BattleTrack battleTrack = BattleTrack.Forest)
+    public void SetScreen(MenuManager.BackgroundType screen, BattleTrack battleTrack = BattleTrack.Forest,
+        AudioClip stageMusic = null)
     {
         currentScreen = screen;
         RequestMusic(screen switch
         {
-            MenuManager.BackgroundType.Battle => GetBattleClip(battleTrack),
+            MenuManager.BackgroundType.Battle => stageMusic != null ? stageMusic : GetBattleClip(battleTrack),
             MenuManager.BackgroundType.Blacksmith => blacksmith,
             MenuManager.BackgroundType.Enchantment => enchantment,
             MenuManager.BackgroundType.BuyAndSell or MenuManager.BackgroundType.Warehouse => town,
@@ -185,10 +186,11 @@ public class GameAudioManager : MonoBehaviour
     }
 
     /// <summary>別画面の表示中は、戦闘状態が変わってもBGMを上書きしない。</summary>
-    public void UpdateBattleTrack(BattleTrack track)
+    public void UpdateBattleTrack(BattleTrack track, AudioClip stageMusic = null)
     {
         if (currentScreen == MenuManager.BackgroundType.Battle)
-            RequestMusic(GetBattleClip(track));
+            // ステージで指定していない曲だけ従来の設定を利用する。
+            RequestMusic(stageMusic != null ? stageMusic : GetBattleClip(track));
     }
 
     private AudioClip GetBattleClip(BattleTrack track) => track switch

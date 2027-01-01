@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0360f7518e4745b9bb94af2f12f32b67, type: 3}
+  m_Name: Stage_Forest
+  m_EditorClassIdentifier: Assembly-CSharp::BattleStageData
+  stageName: "\u68ee"
+  backgroundSprites:
+  - {fileID: 21300000, guid: f44fd67bd73d546469d7c317fcd1d5ae, type: 3}
+  - {fileID: 21300000, guid: 0e8e998796118084d8b33b5085a3560b, type: 3}
+  - {fileID: 21300000, guid: 45367da5e1f745b4daacb977484a3704, type: 3}
+  - {fileID: 21300000, guid: 066d770ac5ce1af4ca576794cfe6704e, type: 3}
+  - {fileID: 21300000, guid: c3909c99bf845a24db9a162d677b6398, type: 3}
+  - {fileID: 21300000, guid: 6e0fcddb85b3bfd4a9a26b3143f5d12a, type: 3}
+  - {fileID: 21300000, guid: 4a0bf6774f40eeb419adfda6b54d5c1f, type: 3}
+  backgroundScrollSpeed: 100
+  backgroundLoopWidth: 1900
+  groundSprite: {fileID: -1703733471, guid: b425613db706e0a49821a35253ec9db1, type: 3}
+  groundScrollSpeed: 100
+  groundLoopWidth: 1900
+  earlyPhaseEnemyList:
+  - {fileID: 11400000, guid: f0be3a7fe6d12ca45a4a4972e39afd24, type: 2}
+  - {fileID: 11400000, guid: 77b04ce5245cb614c8a5fd035f1a2891, type: 2}
+  midBossData: {fileID: 11400000, guid: ac6487edbcb44460a81ec0a3a88cf108, type: 2}
+  latePhaseEnemyList:
+  - {fileID: 11400000, guid: 3df1962dd9c248c597d1eb0d21d80301, type: 2}
+  - {fileID: 11400000, guid: 61024e16ef774341a5a502ba0d093d45, type: 2}
+  bossData: {fileID: 11400000, guid: 8c74a6f5ab4b46d18ea644337ee20a2f, type: 2}
+  enemySpawnInterval: 5
+  stageBGM: {fileID: 0}
+  midBossBGM: {fileID: 0}
+  bossBGM: {fileID: 0}

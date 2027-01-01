@@ -104,7 +104,9 @@ public class MagicButton : MonoBehaviour
     {
         while (elapsedRecastTime < recastDuration)
         {
-            elapsedRecastTime += Time.deltaTime;
+            // 暗転演出でリキャストが短縮されないよう、残り時間を維持する。
+            if (battleManager == null || !battleManager.IsStageTransitioning)
+                elapsedRecastTime += Time.deltaTime;
             if (recastTimeGauge != null)
                 recastTimeGauge.fillAmount = Mathf.Clamp01(1f - elapsedRecastTime / recastDuration);
 
