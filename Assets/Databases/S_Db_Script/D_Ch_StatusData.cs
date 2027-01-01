@@ -162,6 +162,11 @@ namespace App.BaseSystem.DataStores.ScriptableObjects.Status
         [SerializeField, Header("データアイコン画像")]
         public Sprite DataIcon;
 
+        [Header("戦闘時の敵表示"), Min(0), Tooltip("トリムされたSpriteの表示倍率。0ならPrefabの枠に収める")]
+        public int EnemyPixelScale;
+        [Min(0), Tooltip("地面から画像下端までの距離（Canvas単位）")]
+        public int EnemyGroundOffset;
+
         [SerializeField, Header("ドロップ用アイテムリスト")]
         public List<Droppedable> DroppedItems = new List<Droppedable>();
 

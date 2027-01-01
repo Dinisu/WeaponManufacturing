@@ -42,7 +42,9 @@ MonoBehaviour:
   ActiveBuffs: []
   ActiveBuffs_It: []
   Character: {fileID: 2793713012914850043, guid: 48035cdb98d7c6947a81ea3bbb9644fd, type: 3}
-  DataIcon: {fileID: 21300000, guid: bf1ec6d0f702cf64aa0dcef1dde074e1, type: 3}
+  DataIcon: {fileID: -8288949909400223535, guid: 79a8aa5c4c031a84894702fb71da2ef2, type: 3}
+  EnemyPixelScale: 3
+  EnemyGroundOffset: 0
   DroppedItems:
   - DroppedItem: {fileID: 11400000, guid: 3f0ea7a9c57546938f4e9ba51d51efbd, type: 2}
     Droprate: 55

@@ -12,7 +12,8 @@ public class MagicUI : MonoBehaviour
     private bool isResolved; // 命中または画面外処理が完了しているかどうか。
     private readonly Vector3[] worldCorners = new Vector3[4]; // UI画面外判定に使うRectTransformの四隅。
 
-    /// <summary>接触判定とダメージ処理に使う参照を取得する。</summary>
+    private RectTransform projectile;
+    private float launchX;
     // 専用ボタンから放った魔法に着弾音を付ける。
     public bool IsPowerful { get; set; }
 
@@ -24,6 +25,20 @@ public class MagicUI : MonoBehaviour
         useUIOverlap = rectTransform != null;
     }
 
+    public void SetProjectile(Sprite sprite, int rightPadding)
+    {
+        if (!rectTransform || !sprite) return;
+        if (TryGetComponent<UnityEngine.UI.Image>(out var placeholder))
+            placeholder.enabled = false;
+
+        projectile = PixelEffect.Create(sprite, transform).rectTransform;
+        launchX = rectTransform.anchoredPosition.x;
+        // 描画先端を判定の前端へ。出始めだけ手のひらの高さから軌道へ下ろす。
+        float tip = (sprite.rect.width - rightPadding - sprite.pivot.x)
+            * projectile.rect.width / sprite.rect.width;
+        projectile.anchoredPosition = new Vector2(rectTransform.rect.width * 0.5f - tip, 24f);
+    }
+
     /// <summary>設定された魔法の速度で右方向へ移動する。</summary>
     private void Update()
     {
@@ -31,6 +46,12 @@ public class MagicUI : MonoBehaviour
             return;
 
         transform.position += Vector3.right * ActivationSpell.Speed * Time.deltaTime;
+        if (projectile && projectile.anchoredPosition.y > 0f)
+        {
+            float distance = rectTransform.anchoredPosition.x - launchX;
+            float height = Mathf.SmoothStep(24f, 0f, distance / 128f);
+            projectile.anchoredPosition = new Vector2(projectile.anchoredPosition.x, Mathf.Round(height));
+        }
 
         if (useUIOverlap)
             CheckUIOverlap();
@@ -137,6 +158,7 @@ public class MagicUI : MonoBehaviour
         {
             int damage = Mathf.RoundToInt(
                 battleManager.GetTotalMagicPower() * ActivationSpell.Efficacy1);
+            battleManager.ShowEnemyHit(enemy, projectile ? projectile.position : transform.position, magic: true);
             battleManager.ApplyEnemyDamage(damage, enemy.gameObject,
                 IsPowerful ? GameAudioManager.Effect.MagicHit : (GameAudioManager.Effect?)null);
         }

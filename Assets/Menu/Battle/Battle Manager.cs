@@ -12,6 +12,10 @@ public class BattleManager : MonoBehaviour
     [SerializeField] public D_Ch_StatusData statusData; // プレイヤーの基本ステータスデータ
 
     [Header("魔法関連")]
+    [SerializeField] private Sprite fireProjectile;
+    [SerializeField] private Sprite missileProjectile;
+    [SerializeField] private Sprite magicImpact;
+    [SerializeField] private Sprite physicalHit;
     [SerializeField] private D_Sk_StatusData magicMissile; // 使用する魔法データ
     [SerializeField] private Transform magicSpawnPoint; // 魔法生成位置
 
@@ -474,7 +478,7 @@ public class BattleManager : MonoBehaviour
             behavior.EnemyData = runtimeEnemy;
         }
 
-        SetEnemyVisual(enemyObject, enemyTemplate.DataIcon);
+        SetEnemyVisual(enemyObject, runtimeEnemy);
         spawnedEnemies.Add(enemyObject);
         return enemyObject;
     }
@@ -552,11 +556,23 @@ public class BattleManager : MonoBehaviour
         return enemyList.Count > 0 ? enemyList[Random.Range(0, enemyList.Count)] : null;
     }
 
-    /// <summary>
-    /// 敵の見た目をアイコンで設定できる場合にセットする
-    /// </summary>
-    private void SetEnemyVisual(GameObject enemyObject, Sprite icon)
+    public void ShowEnemyHit(EnemyBehavior enemy, Vector3 origin, bool magic)
     {
+        // 接触した高さを、浮遊・大型を含む実際の表示範囲に収める。
+        var image = enemy.GetComponentInChildren<Image>();
+        if (!image) return;
+
+        var visual = image.rectTransform;
+        Rect bounds = visual.rect;
+        float y = Mathf.Clamp(visual.InverseTransformPoint(origin).y, bounds.yMin + 14f, bounds.yMax - 14f);
+        Vector3 contact = visual.TransformPoint(new Vector3(bounds.xMin + 12f, y));
+        PixelEffect.Flash(magic ? magicImpact : physicalHit, enemyCanvasRoot, contact, 0.2f);
+    }
+
+    /// <summary>敵の見た目をアイコンで設定できる場合にセットする。</summary>
+    private void SetEnemyVisual(GameObject enemyObject, D_Ch_StatusData enemy)
+    {
+        var icon = enemy.DataIcon;
         if (enemyObject == null || icon == null)
             return;
 
@@ -567,13 +583,26 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        var image = enemyObject.GetComponent<Image>();
-        if (image != null)
-        {
-            image.type = Image.Type.Simple;
-            image.preserveAspect = true;
-            image.sprite = icon;
-        }
+        var image = enemyObject.GetComponentInChildren<Image>();
+        if (image == null)
+            return;
+
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        image.sprite = icon;
+
+        // 接触・武器・魔法の判定には従来のルート矩形を使い、絵だけを拡大する。
+        var visual = image.rectTransform;
+        if (enemy.EnemyPixelScale <= 0 || visual == enemyObject.transform)
+            return;
+
+        var root = (RectTransform)enemyObject.transform;
+        visual.sizeDelta = icon.rect.size * enemy.EnemyPixelScale;
+        // 左へ進む大型敵は判定の前端と絵の左端を揃え、接触時のめり込みを防ぐ。
+        float offsetX = Mathf.Max(0f, (visual.rect.width - root.rect.width) * 0.5f);
+        visual.anchoredPosition = new Vector2(offsetX, enemy.EnemyGroundOffset);
+        if (enemyObject.TryGetComponent<DamagePopup>(out var popup))
+            popup.AlignAbove(visual, DropTextList != null ? DropTextList.transform as RectTransform : null);
     }
 
     /// <summary>
@@ -628,6 +657,11 @@ public class BattleManager : MonoBehaviour
 
         magicUI.ActivationSpell = spell;
         magicUI.IsPowerful = isPowerful;
+        // 右の透明余白は火球が1px、ミサイルが2px。
+        if (spell.SeeAttribute == D_Sk_StatusData.Attribute.Fire)
+            magicUI.SetProjectile(fireProjectile, 1);
+        else if (spell.SeeAttribute == D_Sk_StatusData.Attribute.None)
+            magicUI.SetProjectile(missileProjectile, 2);
         // スキルに固有の発射音が設定されていれば優先する。
         GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.MagicCast, spell.SoundEffects);
         return true;
@@ -715,6 +749,8 @@ public class BattleManager : MonoBehaviour
         enemy.Level = level;
         enemy.SeeAttribute = enemyData.SeeAttribute;
         enemy.DataIcon = enemyData.DataIcon;
+        enemy.EnemyPixelScale = enemyData.EnemyPixelScale;
+        enemy.EnemyGroundOffset = enemyData.EnemyGroundOffset;
         enemy.Event = enemyData.Event;
         enemy.Character = enemyData.Character;
 
@@ -851,7 +887,14 @@ public class BattleManager : MonoBehaviour
         int previousHp = runtimePlayer.Hp;
         runtimePlayer.Hp = Mathf.Max(0, runtimePlayer.Hp - amount);
         if (runtimePlayer.Hp < previousHp)
+        {
             GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.PlayerHit);
+            if (damagedObject)
+            {
+                Vector3 contact = damagedObject.transform.TransformPoint(new Vector3(42f, -10f));
+                PixelEffect.Flash(physicalHit, enemyCanvasRoot, contact, 0.2f, mirror: true);
+            }
+        }
         statusData.Hp = runtimePlayer.Hp;
         UpdatePlayerHealthGauge(damagedObject);
 

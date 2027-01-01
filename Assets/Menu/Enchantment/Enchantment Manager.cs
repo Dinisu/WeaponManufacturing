@@ -17,6 +17,7 @@ public class EnchantmentManager : MonoBehaviour
 
     [Header("選択枠")]
     // 選択した武器と素材を表示する枠。画面UIはInspectorから割り当てる。
+    [SerializeField] private Sprite enchantSuccess;
     [SerializeField] private Transform selectedWeaponSlot;
     [SerializeField] private Transform[] selectedMaterialSlots = new Transform[3];
 
@@ -231,6 +232,14 @@ public class EnchantmentManager : MonoBehaviour
         selectedWeaponData.RecalculateEnchantedStats();
 
         ShowResultMessage("エンチャント成功", skillData.Name);
+        if (selectedWeaponSlot && enchantSuccess)
+        {
+            // 選択と素材は即時消費し、表示専用の武器アイコンだけを光と一緒に消す。
+            PixelEffect.Flash(selectedWeaponData.DataIcon, selectedWeaponSlot, selectedWeaponSlot.position,
+                0.24f, iconSize: 90f);
+            PixelEffect.Flash(enchantSuccess, selectedWeaponSlot.parent, selectedWeaponSlot.position,
+                0.24f, fadeInSeconds: 0.08f, siblingIndex: selectedWeaponSlot.GetSiblingIndex());
+        }
         ConsumeSelection();
         GameManager.Instance?.Audio?.PlayEffect(GameAudioManager.Effect.Enchant);
         GameManager.Instance?.Saves?.MarkDirty();

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59fab18b873315d46bfc7e88f72202e1, type: 3}
   m_Name: E_MatangoBoss
   m_EditorClassIdentifier: Assembly-CSharp::App.BaseSystem.DataStores.ScriptableObjects.Status.D_Ch_StatusData
-  name: "マタンゴ"
+  name: "\u30DC\u30B9\u30DE\u30BF\u30F3\u30B4"
   id: 106
-  ItemDescription: "森の奥に君臨する巨大なマタンゴ。進捗100のボスとして想定。"
+  ItemDescription: "\u68EE\u306E\u5965\u306B\u541B\u81E8\u3059\u308B\u5DE8\u5927\u306A\u30DE\u30BF\u30F3\u30B4\u3002\u9032\u6357100\u306E\u30DC\u30B9\u3068\u3057\u3066\u60F3\u5B9A\u3002"
   level: 0
   LevelStatus:
     MaxHpup: 45
@@ -42,7 +42,9 @@ MonoBehaviour:
   ActiveBuffs: []
   ActiveBuffs_It: []
   Character: {fileID: 2793713012914850043, guid: 48035cdb98d7c6947a81ea3bbb9644fd, type: 3}
-  DataIcon: {fileID: 21300000, guid: bf1ec6d0f702cf64aa0dcef1dde074e1, type: 3}
+  DataIcon: {fileID: -2588341558667877094, guid: 0302b9103bcb239408363308a096a13f, type: 3}
+  EnemyPixelScale: 2
+  EnemyGroundOffset: 0
   DroppedItems:
   - DroppedItem: {fileID: 11400000, guid: aa9ce6351e2745eb9ae704e9c1f7f993, type: 2}
     Droprate: 100

@@ -200,6 +200,7 @@ public class BattleUI : MonoBehaviour
 
         if (battleManager != null)
         {
+            battleManager.ShowEnemyHit(currentTarget, transform.position, magic: false);
             battleManager.ApplyEnemyDamage(WeaponUsed.Attack, currentTarget.gameObject);
         }
 

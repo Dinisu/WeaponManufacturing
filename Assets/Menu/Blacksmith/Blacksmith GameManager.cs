@@ -31,6 +31,7 @@ public class BlacksmithGameManager : MonoBehaviour
     [Header("”»’èŒã‘Ò‹@ŽžŠÔ")]
     [SerializeField] private float resultDisplayTime = 0.3f;
 
+    [SerializeField] private Sprite forgeSpark;
     private bool canJudge;
 
     private float timer;
@@ -117,6 +118,12 @@ public class BlacksmithGameManager : MonoBehaviour
         gaugeController.Stop();
 
         JudgeResult result = judgeController.Judge();
+        if (result == JudgeResult.Success || result == JudgeResult.Great)
+        {
+            var gauge = (RectTransform)gaugeController.transform;
+            var point = new Vector3(gaugeController.GetPointerPosition(), gauge.rect.yMax - 2f);
+            PixelEffect.Flash(forgeSpark, gauge, gauge.TransformPoint(point), 0.25f);
+        }
 
         switch (result)
         {
